@@ -1,266 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b282e">
-<title>SAHI RE · Laboratoire de vigilance</title>
-<style>:root{--paper:#f1f4f2;--card:#fff;--ink:#102f34;--muted:#506869;--mint:#8bf2ce;--strong:#0c665b;--line:#d6e2dd;--warm:#ffcd83;--bad:#ab3425;font:16px/1.48 "Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1424">
+<title>SAHI | Smart Driver Safety</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1424;--panel:#142238;--panel2:#1b2d46;--text:#f4f7fb;--muted:#a8b7ca;--accent:#f5b942;--green:#38c98a;--red:#ff5d63;--line:#2a3d57}
 *{box-sizing:border-box}
-body,h1,h2,p,dl,dd{margin:0}
-main{width:min(1080px,94%);margin:auto;padding:20px 0}
-button,select,input{font:inherit;min-width:0;color:inherit;accent-color:var(--strong)}
-button,select{border:1px solid transparent;min-height:44px;border-radius:11px;font-weight:650;cursor:pointer;padding:10px 16px;font-size:.92rem;transition:background .16s,color .16s}
-button:hover{filter:brightness(.95)}
-button:disabled{opacity:.48;cursor:not-allowed}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #df852b;outline-offset:2px}
-[hidden]{display:none!important}
-header,nav,.line,.brand,.right,.actions,.pair,footer,.scale{display:flex;align-items:center;gap:10px}
-header,.line,footer,.scale{justify-content:space-between}
-header{padding:3px 0 19px}
-.brand{font-size:1.62rem;letter-spacing:-.04em}
-.brand em{color:var(--strong);font-weight:500;font-style:normal}
-.tag{font-weight:600;font-size:.86rem;color:var(--muted)}
-.soft{background:#e5eeeb;color:#164c48}
-.primary{background:#10584f;color:white}
-.outline{color:#174c49;border-color:#9fbab4;background:transparent}
-.stop{background:#fce6e1;color:#9b2e22}
-.wide{display:block;width:100%;margin-top:10px}
-nav{border-bottom:1px solid #bdceca;gap:20px;overflow:auto}
-nav button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;color:#506869;padding:9px 4px 13px}
-nav [aria-current]{border-bottom-color:var(--strong);color:var(--strong)}
-.notice{display:flex;gap:10px;align-items:center;padding:14px 0 18px;font-size:.87rem;color:#5c4e3c}
-.notice b{background:#ffdfab;border-radius:50%;display:grid;place-items:center;width:22px;height:22px;flex-shrink:0}
-.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:start}
-.stack{display:grid;gap:18px;min-width:0}
-.card{border-radius:20px;background:white;border:1px solid var(--line);box-shadow:0 3px 4px #19393904;padding:22px;min-width:0}
-h1{font-size:1.4rem;line-height:1.25;letter-spacing:-.025em}
-h2{font-size:1.12rem;line-height:1.35}
-p,small,.fine{color:var(--muted);font-size:.92rem;line-height:1.5}
-p,small{display:block;margin-top:8px}
-small,.fine{font-size:.82rem}
-label,.label{display:block;font-weight:600;font-size:.89rem;margin:15px 0 6px}
-.overline,.pill,.clock{font-size:.78rem;font-weight:700}
-.overline{text-transform:uppercase;letter-spacing:.1em}
-:lang(ar){letter-spacing:normal}
-.pill{padding:4px 10px;border-radius:30px;background:#e7f1ec;color:#14564c}
-.clock{margin-inline-start:auto;font-size:.97rem;font-variant-numeric:tabular-nums}
-.screen{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#18464a,#09232c 82%);border-radius:14px;aspect-ratio:1.88;margin-top:16px}
-.screen::before{position:absolute;content:"";inset:0;background-image:linear-gradient(#88d1c10e 1px,transparent 1px),linear-gradient(90deg,#88d1c10e 1px,transparent 1px);background-size:22px 22px}
-#head{width:100%;height:100%;color:var(--mint);z-index:1}
-#eyesArt,#faceArt{transform-box:fill-box;transform-origin:center}
-#screenTag{position:absolute;bottom:10px;inset-inline-start:10px;border-radius:6px;padding:4px 8px;font-size:.72rem;font-weight:650;color:#f8ffff;background:#072128e0;z-index:2;max-width:95%}
-video{position:absolute;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
-.signalText{margin-top:16px;border-inline-start:4px solid #299578;padding:3px 12px}
-.signalText p{margin-top:3px}
-body.alarm .signalText{border-inline-start-color:#bd4a38;color:var(--bad)}
-.actions{flex-wrap:wrap;margin:14px 0 0}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) auto}
-select{border:1px solid #baccc7;background:#fcfefd;font-weight:500;padding-inline:11px;width:100%}
-.score{background:#0b2c32;color:#f2fffa;border-color:#0b2c32}
-.score p,.score small{color:#bdd2cf}
-.score p{font-size:1rem;font-weight:600;color:#f3fffc;margin-top:3px}
-.score small{margin-top:5px}
-#quality{font-size:.79rem;color:var(--mint);font-weight:600}
-.gauge{position:relative;width:62%;max-width:245px;margin:4px auto 0}
-.gauge svg{display:block;width:100%}
-.arc{stroke:#315157;stroke-width:15;fill:none;stroke-linecap:round}
-#meter{stroke:var(--mint);stroke-linecap:butt}
-.gauge div{position:absolute;width:100%;text-align:center;bottom:6%;color:#aac5c2}
-.gauge strong{font-size:3.35rem;line-height:1;font-weight:600;color:#fff;letter-spacing:-.05em}
-.scale{margin:-4px auto 9px;color:#bdd2cf;font-size:.78rem;width:56%;max-width:220px}
-.metrics,.checks,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
-.metrics div{border-top:1px solid var(--line);padding-top:8px}
-dt{font-size:.8rem;color:var(--muted)}
-dd{font-weight:600;font-size:1.23rem;font-variant-numeric:tabular-nums;direction:ltr;text-align:left}
-[dir=rtl] dd{text-align:right}
-fieldset{padding:0;margin:0;border:0;min-width:0}
-output{color:var(--strong);font-weight:bold}
-input{width:100%;padding:0}
-input[type=range]{margin:0;min-height:32px}
-input[type=checkbox]{width:19px;height:19px;flex:none;margin:0}
-input[type=file]{font-size:.85rem}
-.check{display:flex;gap:8px;align-items:center;font-weight:500}
-.checks{grid-template-columns:repeat(3,1fr);gap:5px;font-size:.82rem}
-.checks span,.hint:not(:empty){padding:10px;background:#fff3db;border-radius:8px}
-.checks .ok{background:#e0f6eb}
-.hint:not(:empty){margin-top:8px;font-size:.87rem}
-details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:.92rem}
-summary{cursor:pointer;font-weight:600}
-#fps{max-width:100px}
-.scroll{overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:.91rem}
-td,th{text-align:start;vertical-align:top;padding:11px 8px;border-bottom:1px solid var(--line)}
-th{background:#edf5f1}
-td.warn{color:var(--bad)}
-.stats div{background:#edf5f1;padding:16px;border-radius:12px}
-.stats div+div{background:#133b40;color:#fff}
-.stats div+div p{color:#e3f4ef}
-.stats b{font-size:1.1rem}
-.plot{margin-top:14px;background:#edf5f1;border-radius:10px;padding:10px;direction:ltr}
-#plot{display:block;width:100%;height:155px}
-#seek{direction:ltr}
-#archive>.line,#archive h2,.testSound{margin-top:18px}
-.actions .testSound{margin:0}
-#events{max-height:300px;overflow:auto;margin:8px 0}
-#events button{display:block;width:100%;border-radius:0;text-align:start;border-bottom:1px solid var(--line);background:none;padding:8px 4px}
-#events button:hover{background:#eff5f3}
-#audioStop{background:#ffeedf;color:#693711}
-footer{font-size:.78rem;color:var(--muted);margin-top:22px;flex-wrap:wrap}
-@media(max-width:760px){
- main{width:min(94%,560px);padding-top:12px}
- header{padding-bottom:9px}.brand{font-size:1.28rem}.brand svg{width:34px}.tag{display:none}
- nav{gap:0;justify-content:space-between}
- nav button{font-size:.88rem;padding:10px 3px}
- .grid,.stack{grid-template-columns:1fr;gap:12px}
- .card{padding:15px;border-radius:16px}
- .notice{font-size:.78rem;padding:10px 0 12px}
- .gauge{max-width:175px}.gauge strong{font-size:2.55rem}.scale{max-width:160px}
- .actions{gap:7px}.actions button,.pair button{padding:9px 10px;font-size:.84rem}
- .screen{margin-top:11px;aspect-ratio:2.05}
- .signalText{margin-top:12px}
- #live.busy .viewer{padding-bottom:12px}
- #live.busy .screen{max-height:210px}
- .stats{gap:6px}.stats div{padding:10px}.stats p,td,th{font-size:.8rem}
- td,th{padding:8px 4px}
- .line{flex-wrap:wrap}
-}
-@media(max-width:380px){.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.pill{font-size:.7rem}.clock{font-size:.82rem}}
+body{margin:0;background:radial-gradient(circle at top,#182b45 0,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:20px;min-height:100vh}
+main{max-width:850px;margin:auto}
+header{text-align:center;margin:8px 0 22px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:17px;background:#203650;color:var(--accent);font-size:27px;margin-bottom:8px}
+h1{font-size:27px;margin:0}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.panel{background:rgba(20,34,56,.94);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px #0002}
+.video-wrap{background:#05090f;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.placeholder{color:var(--muted);font-size:14px;padding:18px}
+.status{margin-top:13px;padding:14px;border-radius:13px;background:var(--panel2);text-align:center}
+.status strong{display:block;font-size:21px}
+.status small{display:block;color:var(--muted);margin-top:5px}
+body.alarm .status{background:#63272f;border:1px solid #a83d48}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8796a9;margin-left:7px}
+body.running .status-dot{background:var(--green)}
+body.alarm .status-dot{background:var(--red)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:11px;padding:12px 17px;font:600 15px system-ui;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);color:#182338;flex:1}
+.secondary{background:#263b56;color:var(--text)}
+.danger{background:#5a2932;color:#fff}
+.section-title{font-size:15px;margin:0 0 14px}
+.setting{margin:15px 0}
+.setting-head{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:8px}
+.setting output{color:var(--text);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.metric{background:var(--panel2);padding:11px;border-radius:12px}
+.metric span{display:block;color:var(--muted);font-size:12px}
+.metric b{display:block;font-size:19px;margin-top:4px}
+.note{margin-top:16px;padding:13px;border:1px solid #715b2d;background:#332b1c;border-radius:12px;color:#f5dfb2;font-size:13px;line-height:1.7}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin:16px 0}
+@media(max-width:680px){body{padding:13px}.layout{grid-template-columns:1fr}.panel{padding:13px}h1{font-size:23px}}
 
-</style>
+:root{--bg:#070e1a;--panel:#101d2d;--panel2:#17283c;--accent:#48dfcf;--line:#263b50}main{max-width:1100px}header{text-align:left;border-bottom:1px solid var(--line);padding-bottom:20px}.logo{float:left;margin-right:14px;color:var(--accent)}.panel{border-radius:22px;padding:22px}.video-wrap{position:relative;aspect-ratio:16/10}.video-wrap:after{content:'LIVE / AI';position:absolute;top:12px;left:12px;background:#08121dcc;color:#48dfcf;padding:6px 10px;border-radius:6px;font-size:11px;letter-spacing:2px;pointer-events:none}video{position:absolute;inset:0} .placeholder{z-index:1}select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px} .metric b{font-variant-numeric:tabular-nums;color:var(--accent)} .section-title{letter-spacing:1px;text-transform:uppercase}.note{line-height:1.5}body.alarm .metric b{color:#ff8a8a}
+progress{width:100%;accent-color:var(--accent)}#events div{padding:8px 0;border-bottom:1px solid var(--line)}.metric{border:1px solid var(--line)}.panel{box-shadow:0 16px 45px #0005}.status{border:1px solid var(--line)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}body.alarm .status{box-shadow:0 0 22px #ff5d6333} @media(max-width:680px){.panel{padding:14px}} </style>
 </head>
 <body>
 <main>
-<header><div class="brand"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="13" fill="#103e42"/><path d="M5 22Q21 3 37 22Q21 40 5 22Z" stroke="#8bf2ce" stroke-width="2.5" fill="none"/><circle cx="21" cy="22" r="5.8" fill="#8bf2ce"/><path d="M20 5v4m-9-2 2 4m17-4-2 4" stroke="#8bf2ce" stroke-width="2.2" stroke-linecap="round"/></svg><strong dir="ltr">SAHI <em>RE</em></strong></div>
-<div class="right"><span class="tag" data-ar="تجارب أثناء التوقف فقط">Essais à l’arrêt uniquement</span><button id="lang" class="soft" lang="ar">العربية</button></div></header>
-<nav id="nav">
-<button data-panel="live" aria-current="page" data-ar="القياس">Mesure</button>
-<button data-panel="session" data-ar="الجلسة">Session</button>
-<button data-panel="benchmark" data-ar="المقارنة">Comparer</button>
-<button data-panel="prefs" data-ar="الإعدادات">Réglages</button>
-</nav>
-<div class="notice" role="note"><b aria-hidden="true">!</b><span data-ar="نموذج جامعي غير معتمد. لا تستعمله أثناء القيادة ولا تعتمد عليه للحكم على يقظتك.">Prototype universitaire non homologué. Ne l’utilisez pas en conduisant et ne vous fiez pas à cet indice pour juger de votre vigilance.</span></div>
-<section id="live" class="page">
-<div class="grid">
-<div class="card viewer">
- <div class="line"><span class="overline" data-ar="الإشارة">Signal</span><span id="source" class="pill"></span><span class="clock" id="clock" dir="ltr">00:00</span></div>
- <div class="screen" id="screen">
- <video hidden id="video" playsinline muted></video>
- <svg id="head" viewBox="0 0 400 212" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
- <g stroke-opacity=".25" stroke-width="1"><circle cx="200" cy="106" r="96"/><circle cx="200" cy="106" r="82" stroke-dasharray="2 6"/><path d="M30 106h75m190 0h75M200 0v24m0 164v24"/></g>
- <path d="M75 67V37H105M295 37H325V67M75 145V175H105M295 175H325V145" opacity=".65"/>
- <g id="faceArt"><path d="M144 90C141 9 259 9 256 90L252 120Q248 151 216 172Q200 182 184 172Q152 151 148 120Z" fill="#123b40"/>
- <g stroke-width="2" opacity=".4"><path d="M150 89L170 60H230L250 89M165 146L181 122H219L235 146M171 60L184 88L200 77L216 88L229 60M181 122L165 96M219 122L235 96"/></g>
- <path d="M161 84q11-6 22-1m34 0q11-5 22 1M200 94l-5 20h10"/>
- <g id="eyesArt"><ellipse cx="174" cy="97" rx="11" ry="6"/><ellipse cx="226" cy="97" rx="11" ry="6"/><circle cx="174" cy="97" r="2"/><circle cx="226" cy="97" r="2"/></g>
- <ellipse id="mouthArt" cx="200" cy="138" rx="15" ry="2"/>
- </g></svg>
- <span id="screenTag"></span>
- </div>
- <div class="signalText" role="status" aria-live="polite"><h2 id="status"></h2><p id="detail"></p></div>
- <div class="hint" role="status" dir="auto" id="voiceText"></div>
- <div class="fields" id="launch">
- <label for="choice" class="label" data-ar="تجربة بلا كاميرا">Démo sans caméra</label>
- <div class="pair"><select id="choice"></select><button id="demo" class="primary" data-ar="شغّل العرض">Lancer la démo</button></div>
- <button id="camera" class="outline wide" data-ar="تحضير الكاميرا">Préparer la caméra</button>
- </div>
- <div id="pre" hidden>
-   <div class="checks"><span id="light"></span><span id="visibleFace"></span><span id="visibleEyes"></span></div>
-   <p id="preText"></p>
-   <label class="check"><input id="heard" type="checkbox" disabled><span data-ar="سمعت إشارة الاختبار">J’ai entendu le signal de test</span></label>
-   <label class="check"><input id="seen" type="checkbox"><span data-ar="عيناي ظاهرتان بوضوح في الصورة">Je vois mes deux yeux sans reflet gênant</span></label>
-   <label class="check"><input id="glasses" type="checkbox"><span data-ar="أرتدي نظارات. أعد المعايرة عند تغييرها.">Je porte des lunettes. Refaire le test si elles changent.</span></label>
-   <button id="capture" class="primary wide"></button>
-   <div id="calReport" class="hint"></div>
-   <button id="go" class="primary wide" hidden data-ar="ابدأ القياس">Lancer la mesure</button>
-   <p data-ar="للمقارنة جرّب بالنظارات وبدونها في جلستين منفصلتين، أثناء التوقف فقط.">Pour comparer, faites deux essais séparés avec et sans lunettes, toujours à l’arrêt.</p>
- </div>
- <div class="actions">
- <button id="stop" hidden class="stop" data-ar="إيقاف">Arrêter</button>
- <button id="audioStop" hidden data-ar="إيقاف الصوت">Couper le son</button>
- <button class="testSound soft" data-ar="اختبار الصوت">Tester le son</button>
- <button class="soft" id="journalLink" hidden data-ar="راجع الجلسة">Revoir la session</button>
- </div>
- <small class="audioNote" role="status"></small>
+<header>
+  <div class="logo">◉</div>
+  <h1>SAHI | Smart Driver Safety</h1>
+  <p class="sub">Prototype universitaire • Analyse faciale en temps réel</p>
+</header>
+
+<div class="layout">
+  <section class="panel">
+    <h2 class="section-title">Analyse vidéo</h2>
+    <div class="video-wrap">
+      <video id="v" playsinline muted></video>
+      <div class="placeholder" id="placeholder">Caméra inactive</div>
+    </div>
+    <div class="status" aria-live="polite">
+      <strong><span class="status-dot"></span><span id="status">Système prêt</span></strong>
+      <small id="detail">En attente de démarrage</small>
+    </div>
+    <div class="controls">
+      <button class="primary" id="start">Démarrer</button>
+      <button class="danger" id="stop" disabled>Arrêter</button>
+      <button class="secondary" id="test">Tester le son</button>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>Œil gauche</span><b id="left">—</b></div>
+      <div class="metric"><span>Œil droit</span><b id="right">—</b></div><div class="metric"><span>Ouverture bouche (indice)</span><b id="jaw">—</b></div><div class="metric"><span>Alertes / session</span><b id="count">0</b></div><div class="metric"><span>Durée session</span><b id="elapsed">00:00</b></div>
+    <div class="metric"><span>Bâillements possibles</span><b id="yawns">0</b></div><div class="metric"><span>Inclinaison relative</span><b id="head">—</b></div><div class="metric"><span>Indice expérimental (non probabiliste)</span><b id="risk">—</b><progress id="riskBar" max="100" value="0"></progress></div></div><h2 class="section-title" style="margin-top:20px">Journal de session</h2><div id="events" role="log" style="max-height:160px;overflow:auto;color:var(--muted)">Aucun événement</div><button class="secondary" id="export" style="margin-top:12px">Exporter CSV</button>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Configuration</h2>
+    <div class="setting">
+      <div class="setting-head"><label for="th">Seuil de fermeture des yeux</label><output id="tv">0.50</output></div>
+      <input id="th" type="range" min="0.3" max="0.8" step="0.05" value="0.5">
+    </div>
+    <div class="setting">
+      <div class="setting-head"><label for="du">Durée avant alerte</label><output id="dv">1.2 s</output></div>
+      <input id="du" type="range" min="0.6" max="3" step="0.2" value="1.2">
+    </div>
+    <div class="setting"><div class="setting-head"><label for="sound">Type d’alerte</label></div><select id="sound"><option value="classic">Alarme classique</option><option value="progressive">Alarme progressive</option><option value="fr">Voix française</option><option value="dz">Voix algérienne — نوض نوض</option></select></div><div class="setting"><div class="setting-head"><label for="vol">Volume</label><output id="vv">100 %</output></div><input id="vol" type="range" min="10" max="100" value="100"></div><div class="setting"><label for="recording">Enregistrement algérien personnel (facultatif)</label><input id="recording" type="file" accept="audio/*" style="width:100%;margin-top:8px"><p id="voiceInfo" class="sub">Voix de synthèse selon le navigateur, sinon signal sonore.</p></div><div class="setting"><label for="yawThreshold">Seuil ouverture bouche</label><input id="yawThreshold" type="range" min="0.15" max="0.8" step="0.05" value="0.35"><output id="yawValue">0.35</output></div><div class="setting"><label for="headThreshold">Inclinaison relative (°)</label><input id="headThreshold" type="range" min="15" max="40" value="25"><output id="headValue">25°</output></div><button class="secondary" id="calibrate" disabled>Calibrer la posture</button><div class="note">
+      <b>Sécurité :</b> Prototype non homologué. Tests uniquement à l’arrêt. En cas de fatigue, arrêtez-vous en sécurité et reposez-vous. Ne comptez pas sur cette application.
+    </div>
+  </section>
 </div>
-<div class="stack">
- <section class="card score">
- <div class="line"><span class="overline" data-ar="مؤشر تجريبي">Indice expérimental</span><span id="quality"></span></div>
- <div class="gauge">
- <svg viewBox="0 0 300 166" aria-hidden="true"><path d="M27 145 A123 123 0 0 1 273 145" class="arc"/><path id="meter" class="arc" d="M27 145 A123 123 0 0 1 273 145" pathLength="100" stroke-dasharray="0 100"/><path d="M45 145 A105 105 0 0 1 255 145" stroke="#6f9395" stroke-width="5" stroke-dasharray="1 6" fill="none"/></svg>
- <div dir="ltr"><strong id="score">—</strong><span> / 100</span></div>
- </div>
- <div class="scale" dir="ltr"><span>0</span><span>100</span></div>
- <p id="why"></p>
- <small data-ar="قيمة تجريبية مبنية على قواعد، وليست احتمال النعاس أو تشخيصًا.">Cet indice combine des signaux. Il ne donne ni probabilité de somnolence ni diagnostic.</small>
- </section>
- <section class="card"><div class="line"><h2 data-ar="القياسات">Mesures</h2><span id="modeLabel" class="fine"></span></div>
- <dl class="metrics">
- <div><dt data-ar="العين اليسرى">Œil gauche</dt><dd id="left"></dd></div><div><dt data-ar="العين اليمنى">Œil droit</dt><dd id="right"></dd></div>
- <div><dt data-ar="مدّة الغلق">Fermeture</dt><dd id="duration"></dd></div><div><dt data-ar="ميل الرأس">Inclinaison</dt><dd id="angle"></dd></div>
- <div><dt data-ar="فتح الفم">Ouverture bouche</dt><dd id="jaw"></dd></div><div><dt data-ar="تثاؤب محتمل">Bâillements possibles</dt><dd id="yawns"></dd></div>
- <div><dt data-ar="غلقات طويلة خلال 15 ث">Fermetures longues · 15 s</dt><dd id="longs"></dd></div><div><dt data-ar="تنبيهات الجلسة">Alertes de la session</dt><dd id="count"></dd></div>
- </dl>
- <small data-ar="العينان والفم من 0 إلى 1. ارتفاع قيمة العين يعني انغلاقًا أكبر.">Yeux et bouche de 0 à 1. Un score oculaire plus élevé indique un œil plus fermé.</small>
- </section>
-</div></div>
-</section>
-<section id="session" class="page" hidden>
- <div class="card">
- <div class="line"><h1 data-ar="سجل الجلسة">Journal de session</h1><span id="archiveType" class="pill"></span></div>
- <p data-ar="آخر 30 دقيقة في الذاكرة فقط، من دون صور أو صوت. بدء جلسة جديدة يمسح السابقة.">Les 30 dernières minutes restent en mémoire, sans image ni son. Une nouvelle session remplace la précédente.</p>
- <p id="emptySession"></p>
- <div id="archive" hidden>
- <div class="line"><strong id="replayTime"></strong><span id="replayScore" dir="ltr"></span></div>
- <div class="plot"><svg id="plot" viewBox="0 0 900 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8H900 M0 80H900 M0 152H900" stroke="currentColor" opacity=".12"/><path id="curve" stroke="#0b7467" stroke-width="2.5" fill="none"/><path id="marks" stroke="#c24128" stroke-width="3"/><line id="cursor" x1="1" y1="0" x2="1" y2="160" stroke="#122b31" stroke-width="2"/></svg></div>
- <input id="seek" type="range" min="0" max="0" value="0" aria-label="Temps de lecture">
- <small data-ar="المنحنى للمؤشر واللون الأحمر للتنبيهات. الفراغ يعني غياب القياس.">La courbe montre l’indice. Les repères rouges indiquent les alertes et les interruptions correspondent aux mesures indisponibles.</small>
- <div class="actions"><button class="primary" id="replay"></button><button id="csv" class="soft" data-ar="تصدير CSV">Exporter CSV</button><button id="forget" class="soft" data-ar="مسح الجلسة">Effacer</button></div>
- <h2 id="replayStatus"></h2><p id="replayDetail"></p>
- <h2 data-ar="الأحداث">Événements</h2><div id="events"></div>
- </div></div>
-</section>
-<section id="benchmark" class="page" hidden><div class="card">
- <div class="line"><h1 data-ar="مقارنة على إشارات اصطناعية">Comparaison sur signaux simulés</h1><select id="fps" aria-label="Cadence"></select></div>
- <p data-ar="14 حالة بنفس الإشارات والوقت والعتبات الافتراضية للنسختين. النتائج لا تقيس الدقة على أشخاص حقيقيين.">14 scénarios identiques pour les deux versions, avec les seuils par défaut. Ces essais ne mesurent pas les performances sur des personnes.</p>
- <div id="summary"></div><div id="table" class="scroll"></div>
- <details><summary data-ar="طريقة حساب النتائج وحدودها">Méthode et limites</summary>
- <p data-ar="التنبيه الصحيح يبدأ ضمن الفترة المحددة مسبقًا. نحسب بداية واحدة لكل فترة. أي تنبيه زائد إنذار كاذب. التأخر منذ بداية الحدث، والتثاؤب منفصل عن التنبيهات.">La première alerte qui débute dans la fenêtre de référence compte comme détection. Les alertes supplémentaires sont des faux positifs. Le délai part du début de la fenêtre. Les bâillements sont comptés séparément.</p>
- <p data-ar="تشمل الاختبارات غلقات متكررة وقراءات غائبة لم تتعامل معها 3.2. قد يشبه الكلام التثاؤب وقد يفوت التثاؤب القصير.">Les références incluent deux cas que la 3.2 ne visait pas, les fermetures répétées et les yeux indisponibles. Une grande ouverture en parlant peut ressembler à un bâillement. Un bâillement bref peut passer inaperçu.</p>
- </details>
-</div></section>
-<section id="prefs" class="page" hidden>
- <div class="grid">
- <div class="card"><h1 data-ar="إعدادات التجربة">Paramètres d’essai</h1>
- <p data-ar="تتطلب التعديلات إيقاف الجلسة. قيم العين شخصية بعد المعايرة.">Arrêtez la session pour modifier les réglages. Les seuils des yeux viennent de la calibration personnelle en mode caméra.</p>
- <fieldset id="tuning">
- <div id="sliders"></div>
- <button id="defaults" class="soft" data-ar="استعادة القيم الأساسية">Rétablir les valeurs par défaut</button></fieldset>
- <details><summary data-ar="كيف يعمل المؤشر؟">Comment lire l’indice ?</summary>
- <p data-ar="يبدأ التغيّر بعد 250 جزءًا من الثانية من غلق العينين. يزداد مع المدة والميل وتكرار الغلق. تأثير التثاؤب المحتمل يتلاشى تدريجيًا.">Après 250 ms de fermeture des deux yeux, l’indice augmente avec la durée, l’inclinaison et les fermetures répétées. La contribution d’un bâillement possible diminue progressivement.</p>
- <p data-ar="التنبيه عند الغلق المطول، أو ثلاث غلقات طويلة في 15 ثانية، أو ميل لمدة ثانيتين، أو مجموع 75، أو فقد القياس لثلاث ثوان.">L’alerte se déclenche si la fermeture atteint la durée choisie, après trois fermetures longues en 15 s, après 2 s d’inclinaison, à 75 points bruts combinés ou après 3 s sans mesure. Elle peut rester affichée 1,8 s après le signal.</p>
- </details></div>
- <div class="stack"><div class="card"><h2 data-ar="التنبيه الصوتي">Signal sonore</h2>
- <label for="sound" data-ar="نوع التنبيه">Type d’alerte</label><select id="sound">
- <option value="classic" data-ar="إشارة عادية">Alarme classique</option><option value="progressive" data-ar="إشارة تصاعدية">Alarme progressive</option>
- <option value="fr" data-ar="صوت فرنسي">Voix française</option><option value="dz" data-ar="صوت جزائري">Voix algérienne · نوض نوض</option></select>
- <label for="volume"><span data-ar="الصوت">Volume</span> <output id="volText"></output></label><input id="volume" min="10" max="100" type="range" value="60">
- <label for="recording" data-ar="تسجيل صوتي شخصي اختياري للوضع الجزائري">Voix personnelle facultative en mode algérien</label>
- <input id="recording" type="file" accept="audio/*"><small data-ar="ملف صوتي محلي لهذه الصفحة فقط. تبقى الإشارة متاحة إن تعذّر النطق.">Fichier vocal local pour cette page. Le signal sonore sert de secours si la voix manque.</small>
- <label class="check"><input type="checkbox" id="soundDemo"><span data-ar="تشغيل الصوت في العرض الاصطناعي">Activer le son en démo</span></label>
- <p data-ar="تنبيه واحد عند 70. يتكرّر التنبيه عند 75 أو أكثر كل 6 ثوانٍ على الأقل. عند تعذّر الصوت المحلي يصدر جرس.">À 70, un message unique. À partir de 75, rappel espacé d’au moins 6 s. Sans voix locale, le signal sonore prend le relais.</p>
- <div class="actions"><button id="preview70" class="soft" data-ar="تجربة 70">Écouter 70</button><button id="preview75" class="soft" data-ar="تجربة 75">Écouter 75</button></div>
- <small id="previewText" dir="auto"></small>
- <button class="testSound soft" data-ar="اختبار الصوت">Tester le son</button><small class="audioNote" role="status"></small>
- </div>
- <div class="card"><h2 data-ar="بلا اتصال">Hors connexion</h2><p data-ar="العرض والمقارنة يعملان من ملف HTML محلي. للكاميرا حمّل الموارد مسبقًا عبر HTTPS. لا يتم حفظ أي وجه.">La démo et la comparaison fonctionnent avec le fichier HTML local. Pour la caméra, préparez les ressources sur HTTPS. Aucun visage n’est enregistré.</p>
- <button class="soft" id="prepare" data-ar="تحضير الموارد">Préparer les ressources</button>
- <small id="offline" role="status"></small>
- </div></div></div>
-</section>
-<footer><span dir="ltr">SAHI RE · 3.3</span><span data-ar="معالجة محلية · بدون ميكروفون">Analyse locale · Micro désactivé</span></footer>
+<p class="footer">SAHI — V3.2 • Images analysées localement dans le navigateur.</p>
 </main>
-<script>/* SAHI RE. Input times in ms. Pure logic shared between the live view and tests. */
+
+<script>
+(()=>{
+'use strict';
+/* SAHI RE. Input times in ms. Pure logic shared between the live view and tests. */
 const Sahi = (() => {
   'use strict';
   const defaults = Object.freeze({left:.5,right:.5,delay:1200,jaw:.35,tilt:25});
@@ -436,233 +275,11 @@ const Sahi = (() => {
   }
   return {defaults,unit,kind,clip,median,degrees,read,Detector,FrameGate,GAP,calibration,toneType,VoiceGate};
 })();
-if(typeof module!=='undefined')module.exports=Sahi;
-
-</script>
-<script>/* Scripted inputs, labelled before either detector runs. No video or training data. */
-const Trials=(()=>{
-  'use strict';
-  const Core=typeof Sahi==='undefined'?require('./engine.js'):Sahi;
-  const normal={kind:'ok',l:.1,r:.12,j:.06,ratio:.07,angle:2};
-  const blink={l:.9,r:.92}, talk={j:.52,ratio:.21}, mouth={j:.69,ratio:.42};
-  const cases={
-    normal:{duration:5500, windows:[],segments:[]},
-    blink:{duration:5200,windows:[],segments:[[1000,1160,blink],[2500,2680,blink],[3940,4060,blink]]},
-    closure:{duration:6600,windows:[[1000,3400,'closed']],segments:[[1000,3400,blink]]},
-    stages:{duration:14600,windows:[[1000,11800,'closed']],segments:[[1000,11800,blink]]},
-    loss:{duration:7200,windows:[[1000,5000,'face']],segments:[[1000,5000,{kind:'face'}]]},
-    speech:{duration:7100,windows:[],segments:[[900,2300,talk],[2800,3260,mouth],[3400,3900,talk],[4200,5200,talk]]},
-    yawn:{duration:13000,windows:[[900,3550,'yawn']],segments:[[900,3550,mouth]]},
-    tilt:{duration:6800,windows:[[1200,4300,'tilt']],segments:[[1200,4300,{angle:34}]]},
-    repeated:{duration:7900,windows:[[5050,5930,'repeat']],segments:[[900,1780,blink],[2970,3850,blink],[5050,5930,blink]]},
-    missing:{duration:6800,windows:[[1350,5250,'eyes']],segments:[[700,1350,blink],[1350,5250,{r:null}]]},
-    wink:{duration:5600,windows:[],segments:[[1000,3100,{l:.94}],[3500,4200,{angle:36}]]},
-    // A long, wide opening in speech can fool either detector. Keep this negative control.
-    ambiguity:{duration:6300,windows:[],segments:[[900,3100,mouth]]},
-    openYawn:{duration:6300,windows:[[900,3100,'yawn']],segments:[[900,3100,mouth]]},
-    subtle:{duration:5300,windows:[[950,2250,'yawn']],segments:[[950,2250,{j:.43,ratio:.34}]]}
-  };
-  function sample(key,t){
-    if(key==='yawn'&&t>=900&&t<3550){
-      const a=Math.min(1,(t-900)/540,(3550-t)/540);
-      return {...normal,l:.1+.33*a,r:.12+.29*a,j:.06+.68*a,ratio:.07+.42*a};
-    }
-    const seg=cases[key].segments.find(([a,b])=>t>=a&&t<b);
-    return {...normal,...(seg?seg[2]:{})};
-  }
-  // Port of the defaults in SAHI 3.2 for comparison only. Verified against its original check().
-  function oldDetector(){
-    let shut=0,lost=0,jaw=0,head=0,recent=0,latch=false,until=0,visible=0,prev=0,yawns=0,alarm=false;
-    return (time,f)=>{
-      const t=time+5000;
-      const update=x=>{visible=Math.max(x,visible-(prev?t-prev:0)*.008);prev=t};
-      let risk=0,trigger=false;
-      if(f.kind==='face'){
-        shut=jaw=head=0;latch=false;lost||=t;trigger=t-lost>3000;visible=0;prev=t;
-      }else{
-        lost=0;
-        if(typeof f.l!=='number'||typeof f.r!=='number')return {alarm,yawns,score:Math.round(visible)};
-        shut=f.l>.5&&f.r>.5?shut||t:0;
-        const eye=shut?Math.min(60,60*(t-shut)/1200):0;
-        update(eye);
-        if(f.j>.35||f.ratio>.32){
-          jaw||=t;if(t-jaw>900&&!latch){latch=true;recent=t;yawns++}
-        }else{jaw=0;latch=false}
-        head=f.angle>25?head||t:0;
-        risk=Math.min(100,Math.round(eye+(head?Math.min(30,30*(t-head)/2000):0)+(recent&&t-recent<30000?20:0)));
-        trigger=!!(shut&&t-shut>1200||head&&t-head>2000||risk>=75);
-        update(risk);
-      }
-      if(trigger)until=t+1800;
-      alarm=trigger||t<until;
-      return {alarm,yawns,score:Math.round(visible)};
-    };
-  }
-  function compare(fps=20){
-    const empty=()=>({tp:0,fp:0,fn:0,times:[]});
-    const summary=[{alarm:empty(),yawn:empty()},{alarm:empty(),yawn:empty()}],rows=[];
-    for(const [key,s] of Object.entries(cases)){
-      const old=oldDetector(),detector=new Core.Detector();
-      const prev=[{alarm:false,yawns:0},{alarm:false,yawns:0}],hits=[[],[]];
-      for(let i=0;i<=s.duration*fps/1000;i++){
-        const t=Math.round(i*1000/fps),f=sample(key,t);
-        [old(t,f),detector.step(t,f)].forEach((x,v)=>{
-          if(x.alarm&&!prev[v].alarm)hits[v].push({t,type:'alarm'});
-          if(x.yawns>prev[v].yawns)hits[v].push({t,type:'yawn'});
-          prev[v]=x;
-        });
-      }
-      const scores=hits.map((list,v)=>{
-        const seen=new Set(),marked=[];
-        for(const {t,type} of list){
-          const index=s.windows.findIndex(([a,b,label],k)=>!seen.has(k)&&t>=a&&t<b&&(label==='yawn'?'yawn':'alarm')===type);
-          const bucket=summary[v][type];
-          if(index<0){bucket.fp++;marked.push({type,result:'fp',t})}
-          else{seen.add(index);bucket.tp++;const delay=t-s.windows[index][0];bucket.times.push(delay);marked.push({type,result:'tp',delay,t})}
-        }
-        s.windows.forEach((w,k)=>{if(!seen.has(k)){
-          const type=w[2]==='yawn'?'yawn':'alarm';summary[v][type].fn++;marked.push({type,result:'fn'});
-        }});
-        return marked;
-      });
-      rows.push({key,scores,windows:s.windows});
-    }
-    return {fps,summary,rows};
-  }
-  return {cases,sample,normal,oldDetector,compare};
-})();
-if(typeof module!=='undefined')module.exports=Trials;
-
-</script>
-<script>(()=>{
-'use strict';
-const $=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q));
-const video=$('video'), n=(x,k=2)=>Number.isFinite(x)?x.toFixed(k):'—';
-const time=t=>[Math.floor(t/60000),Math.floor(t/1000)%60].map(x=>String(x).padStart(2,'0')).join(':');
-let ar=false, mode='idle', page='live', current=null, ended=false, demoKey='closure', detector=null, startAt=0;
-let epoch=0,raf=null,sessionKind='',selectedCase='',sessionOptions={},muted=false;
-const tr=(fr,arab)=>ar?arab:fr;
-const labels={
- normal:['Repos','حالة عادية'],blink:['Clignements','رمش عادي'],closure:['Yeux fermés','غلق مطوّل'],stages:['Seuils 70 et 75','عتبتا 70 و75'],
- loss:['Visage perdu','غياب الوجه'],speech:['Conversation simulée','محادثة افتراضية'],yawn:['Bâillement progressif','تثاؤب تدريجي'],tilt:['Tête inclinée','ميل الرأس'],
- repeated:['Fermetures répétées','غلق متكرر'],missing:['Œil non mesuré','غياب قراءة عين'],wink:['Clin d’œil et geste','غمزة وحركة'],ambiguity:['« Aa » prolongé','صوت «آ» مطوّل'],openYawn:['Bâillement, yeux ouverts','تثاؤب بعينين مفتوحتين'],subtle:['Bâillement bref','تثاؤب قصير'],
- closed:['Fermeture prolongée','غلق مطوّل للعينين'],repeat:['Trois fermetures longues en 15 s','ثلاث غلقات طويلة خلال 15 ثانية'],
- face:['Visage non détecté','الوجه غير ظاهر'],eyes:['Mesure des yeux indisponible','قياس العينين غير متاح'],frame:['Image interrompue ou figée','الصورة متوقفة أو مجمّدة'],
- model:['Échec de l’analyse','تعذر التحليل'],gap:['Interruption des images','انقطاع الصور'],combined:['Signaux combinés élevés','ارتفاع عدة مؤشرات'],
- long:['Fermeture longue','غلق طويل'],possible:['Bâillement possible','تثاؤب محتمل'],rest:['Aucun signal prolongé','لا توجد إشارة مطوّلة'],
- unavailable:['Mesure indisponible','القياس غير متاح'],start:['Début de session','بداية الجلسة'],end:['Fin de session','نهاية الجلسة'],
- ok:['Mesure active','القياس جارٍ'],voice70:['Seuil 70 atteint','بلوغ 70'],voice75:['Seuil 75 atteint','بلوغ 75'],recovered:['Mesure rétablie','عودة القياس'],
- demo:['Simulation','محاكاة'],camera:['Caméra','الكاميرا'],idle:['Caméra inactive','الكاميرا متوقفة'],pre:['Préparation','التحضير'],loading:['Initialisation','جارٍ التحميل'],
- alarm:['Alerte','تنبيه'],yawnEvent:['Bâillement possible','تثاؤب محتمل'],audioOff:['Son coupé','الصوت متوقف'],audioOn:['Son activé','الصوت مفعّل']
-};
-const word=k=>labels[k]?.[+ar]||k;
-const eventName=k=>k.startsWith('alarm-')?word('alarm')+' · '+word(k.slice(6)):word(k==='yawn'?'possible':k);
-const put=(id,v)=>{if($(id).textContent!==String(v))$(id).textContent=v};
-const visible=(id,v)=>{$(id).hidden=!v};
-function option(select,value,text){const o=document.createElement('option');o.value=value;o.textContent=text;select.append(o)}
-const sliderDefs=[
- ['threshold',.3,.8,.05,.5,'Seuil des yeux en démo','عتبة العينين في المحاكاة',''],
- ['delay',.6,3,.2,1.2,'Fermeture avant alerte','مدة الغلق قبل التنبيه',' s'],
- ['jawMin',.15,.8,.05,.35,'Ouverture de bouche','عتبة فتح الفم',''],
- ['tiltMin',15,40,1,25,'Inclinaison relative','الميل النسبي','°']
-];
-function sliders(){
- for(const [id,min,max,step,value,fr,arab,suffix] of sliderDefs){
-   const label=document.createElement('label'),input=document.createElement('input');
-   input.id=id;label.htmlFor=id;Object.assign(input,{type:'range',min,max,step,value});
-   input.oninput=()=>{label.textContent=tr(fr,arab)+' · '+input.value+suffix};
-   $('sliders').append(label,input);input.oninput();
- }
-}
-const settings=()=>({left:+$('threshold').value,right:+$('threshold').value,delay:Math.round(+$('delay').value*1000),jaw:+$('jawMin').value,tilt:+$('tiltMin').value});
-$('defaults').onclick=()=>{for(const [id,,,,v] of sliderDefs){$(id).value=v;$(id).oninput()}};
-function showPage(p){
- if(mode!=='idle'&&p!=='live')return;
- stopReplay();
- page=p;
- for(const el of all('.page'))el.hidden=el.id!==p;
- for(const b of all('[data-panel]')){if(b.dataset.panel===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
- if(p==='session')journal();
- if(p==='benchmark')benchmark();
- if(p!=='prefs'){put('previewText','');if(mode==='idle')hush()}
-}
-for(const b of all('[data-panel]'))b.onclick=()=>showPage(b.dataset.panel);
-$('journalLink').onclick=()=>showPage('session');
-function translate(){
- document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';
- for(const el of all('[data-ar]')){el.dataset.fr??=el.textContent;el.textContent=ar?el.dataset.ar:el.dataset.fr}
- put('lang',tr('العربية','Français'));
- const key=$('choice').value||'closure',fps=$('fps').value||20;
- $('choice').replaceChildren();$('fps').replaceChildren();
- for(const k of ['closure','blink','loss','stages','repeated','yawn','speech','ambiguity','openYawn','subtle','tilt','missing','wink','normal'])option($('choice'),k,word(k));
- $('choice').value=key;
- for(const x of [5,10,20,30,60])option($('fps'),x,x+tr(' i/s',' إ/ث'));
- $('fps').value=fps;
- for(const [id] of sliderDefs)$(id).oninput();
- $('seek').setAttribute('aria-label',tr('Temps de lecture','وقت العرض'));
- $('fps').setAttribute('aria-label',tr('Cadence','معدل الصور'));
- if(mode==='idle'){controls();render(null,null);showPage(page)}
-}
-function message(title,detail){put('status',title);put('detail',detail)}
-function controls(){
- const busy=mode!=='idle',testing=mode==='demo',monitor=mode==='camera';
- visible('launch',!busy);visible('pre',mode==='pre');visible('stop',busy);visible('audioStop',monitor||testing);
- visible('journalLink',!busy&&records.length>0);$('lang').disabled=busy;
- $('tuning').disabled=busy;$('live').classList.toggle('busy',busy);
- for(const b of all('[data-panel]'))b.disabled=busy&&b.dataset.panel!=='live';
- for(const b of all('.testSound'))b.disabled=monitor||testing||mode==='loading';
- put('audioStop',muted?tr('Activer le son','تشغيل الصوت'):tr('Couper le son','إيقاف الصوت'));
- put('source',word(mode));put('modeLabel',testing?tr('Simulées','محاكاة'):monitor?tr('En direct','مباشر'):'');
- visible('video',monitor||mode==='pre');visible('head',!monitor&&mode!=='pre');
-}
-function desc(x){
- if(x.kind!=='ok')return word(x.kind);
- if(x.alarm)return x.reasons.map(word).join(' + ');
- if(x.closed>0)return tr('Fermeture des yeux','غلق العينين');
- if(x.tilted>0)return word('tilt');
- if(x.yawning)return word('possible');
- if(x.opening)return tr('Bouche ouverte, signal incertain','الفم مفتوح والإشارة غير مؤكدة');
- if(x.score>0)return tr('Retour progressif au repos','عودة تدريجية للحالة العادية');
- return word('rest');
-}
-function render(x,f){
- const ok=x?.kind==='ok',score=x?.score;
- document.body.classList.toggle('alarm',!!x?.alarm);
- put('clock',time(x?.t||0));put('score',score??'—');
- $('meter').setAttribute('stroke-dasharray',(score||0)+' 100');
- $('meter').style.stroke=score>=75?'#ff987c':score>=70?'#ffd68f':'#8bf2ce';
- put('left',n(ok?f.l:null));put('right',n(ok?f.r:null));put('jaw',n(ok?f.j:null));
- put('angle',ok&&Number.isFinite(f.angle)?n(f.angle,0)+'°':'—');
- put('duration',ok?n(x.closed/1000,1)+' s':'—');
- put('yawns',x?.yawns??'—');put('count',x?.count??'—');put('longs',ok?x.repeat:'—');
- put('quality',!x?tr('En attente','انتظار'):!ok?word('unavailable'):score>=75?tr('Niveau 2','المستوى 2'):score>=70?tr('Niveau 1','المستوى 1'):word(mode));
- put('why',x?desc(x):tr('En attente de mesures','في انتظار القياس'));
- put('voiceText',score>=70?voiceLine(score>=75?75:70):'');
- if(!x){
-   $('faceArt').style.transform='';$('faceArt').style.opacity=1;$('eyesArt').style.transform='';$('mouthArt').setAttribute('ry','2');
-   put('screenTag',tr('Aucune image enregistrée','لا يتم تسجيل الصور'));
-   message(ended?tr('Session terminée','انتهت الجلسة'):tr('Commencer un essai','ابدأ تجربة'),
-    ended?tr('Consultez le journal avant de relancer un essai.','راجع السجل قبل تجربة جديدة.'):tr('Essayez un scénario simulé ou préparez la caméra.','اختر محاكاة أو حضّر الكاميرا.'));
-   return;
- }
- put('screenTag',mode==='demo'?word('demo')+' · '+word(demoKey):word(mode));
- if(mode==='demo'){
-   $('faceArt').style.opacity=x.kind==='face'?'0':1;
-   $('faceArt').style.transform='rotate('+(ok&&f.angle>5?f.angle:0)+'deg)';
-   $('eyesArt').style.transform='scaleY('+(ok?Math.max(.07,1-(f.l+f.r)/2):.25)+')';
-   $('mouthArt').setAttribute('ry',ok?2+f.j*15:2);
- }
- const hint=mode==='demo'?(muted?tr('Simulation silencieuse','محاكاة صامتة'):tr('Simulation sonore','محاكاة بالصوت')):tr('Analyse locale','تحليل محلي');
- const action=x.kind==='frame'||x.kind==='model'?tr('Arrêtez puis relancez la caméra si le problème persiste.','أوقف الكاميرا وأعد تشغيلها إذا استمر المشكل.'):tr('Vérifiez la lumière et le cadrage.','تحقّق من الإضاءة وموضع الوجه.');
- message(x.alarm?word('alarm')+' · '+desc(x):ok?desc(x):word('unavailable'),
-   !ok?(x.alarm?'':desc(x)+' · ')+action:x.held?tr('Signal terminé, bref maintien de l’alerte.','انتهت الإشارة، يبقى التنبيه قليلًا.'):hint+(f.angle==null?' · '+tr('Posture indisponible','الميل غير متاح'):''));
-}
-
 
 let context=null,soundEpoch=0,recording=null,recordUrl='',voice=null,watchVoice=null,activeTones=new Set();
 let lastTone=-Infinity,lastSpoken=-Infinity,stageGate=new Sahi.VoiceGate(),lastSignal=null;
-const audioNote=s=>all('.audioNote').forEach(el=>el.textContent=s);
-const volume=()=>Number($('volume').value)/100;
+const audioNote=s=>put('voiceInfo',s);
+const volume=()=>Number($('vol').value)/100;
 const speech=window.speechSynthesis;
 const voiceLine=stage=>{
  const fr=$('sound').value==='fr';
@@ -731,11 +348,11 @@ function tickAudio(x){
  if(lastSignal!==x.kind||x.events.includes('gap')){hush();stageGate.reset()}
  lastSignal=x.kind;
  const previous=stageGate.level;
- if(previous&&x.score<70||!x.alarm&&x.score<70&&busySpeech())hush();
+ if(previous&&x.score<70||!x.alarm&&x.score<70&&busySpeech()&&!testing)hush();
  const level=stageGate.step(x.t,x.score,busySpeech());
  if(level)x.events.push('voice'+level);
- if(muted)return;
- if(level){buzz();say(level);lastSpoken=x.t;lastTone=x.t;return}
+
+ if(level){testing=false;buzz();say(level);lastSpoken=x.t;lastTone=x.t;return}
  if(x.alarm&&x.score<70&&x.t-lastTone>=1300){
    buzz();lastTone=x.t;
    if(x.kind==='ok'&&x.t-lastSpoken>=6000&&!busySpeech()&&!x.held&&x.score<55){
@@ -743,356 +360,152 @@ function tickAudio(x){
    }
  }
 }
-function resetSoundTest(){if(mode==='pre'){$('heard').checked=false;$('heard').disabled=true}hush();audioNote('');put('previewText','')}
-$('volume').oninput=()=>{put('volText',$('volume').value+' %');resetSoundTest()};$('volume').oninput();
-$('sound').onchange=resetSoundTest;
+
+const $=id=>document.getElementById(id),video=$('v');
+const put=(id,value)=>{if($(id).textContent!==String(value))$(id).textContent=value};
+const tr=fr=>fr,format=v=>Number.isFinite(v)?v.toFixed(2):'—';
+const status=(title,detail)=>{put('status',title);put('detail',detail)};
+const reasons={repeat:'Fermetures répétées',closed:'Fermeture prolongée des yeux',tilt:'Inclinaison prolongée',
+ combined:'Signaux combinés',face:'Visage non détecté',eyes:'Mesure des yeux indisponible',
+ frame:'Image interrompue ou figée',model:'Erreur d’analyse',gap:'Interruption des images',
+ yawn:'Bâillement possible',long:'Fermeture longue',voice70:'Avertissement à 70',voice75:'Alerte à 75'};
+let epoch=0,stream=null,model=null,lock=null,raf=null,vfc=null,serial=0,detector=null,gate=null,startAt=0;
+let events=[],pose=null,basePose=null,testing=false,testUntil=0;
+function settings(){return {left:+$('th').value,right:+$('th').value,delay:Math.round(1000*$('du').value),jaw:+$('yawThreshold').value,tilt:+$('headThreshold').value}}
+function log(t,name){
+ const sec=Math.round(t/100)/10;
+ events.push([sec,name]);const row=document.createElement('div');row.textContent=sec+' s — '+name;
+ if(events.length===1)$('events').textContent='';
+ $('events').prepend(row);while($('events').children.length>30)$('events').lastChild.remove();
+}
+for(const [input,out,render] of [['th','tv',v=>v.toFixed(2)],['du','dv',v=>v.toFixed(1)+' s'],['yawThreshold','yawValue',v=>String(v)],['headThreshold','headValue',v=>v+'°'],['vol','vv',v=>v+' %']]){
+ $(input).oninput=()=>{put(out,render(+$(input).value));if(detector)detector.cfg=settings()};
+}
+try{const saved=localStorage.getItem('sahiSound');if(['classic','progressive','fr','dz'].includes(saved))$('sound').value=saved}catch{}
+const help=$('voiceInfo').textContent;
+$('sound').onchange=()=>{hush();testing=false;stageGate.reset();audioNote(help);try{localStorage.setItem('sahiSound',$('sound').value)}catch{}};
 $('recording').onchange=()=>{
- resetSoundTest();
+ hush();testing=false;
  if(recordUrl)URL.revokeObjectURL(recordUrl);
- recordUrl='';recording=null;
+ recording=null;recordUrl='';
  const file=$('recording').files[0];
  if(file){recordUrl=URL.createObjectURL(file);recording=new Audio(recordUrl);recording.preload='none'}
+ audioNote(recording?'Enregistrement chargé pour cette page.':help);
 };
-function testSound(stage=0){
- if(!['idle','pre'].includes(mode))return;
- hush();prime();
- audioNote(tr('Confirmez uniquement si vous entendez le signal.','أكّد فقط إذا سمعت الإشارة.'));
- if(mode==='pre'){$('heard').checked=false;$('heard').disabled=false}
- put('previewText',stage?voiceLine(stage):'');buzz();say(stage);
-}
-for(const b of all('.testSound'))b.onclick=()=>testSound();
-$('preview70').onclick=()=>testSound(70);$('preview75').onclick=()=>testSound(75);
-$('audioStop').onclick=()=>{
- muted=!muted;hush();
- if(!muted){prime();stageGate.reset()}
- controls();audioNote(muted?word('audioOff'):word('audioOn'));
+$('test').onclick=()=>{
+ if(detector?.active||stageGate.level)return;
+ hush();prime();testing=true;testUntil=performance.now()+5500;audioNote(help);buzz();say();
 };
-
-
-let records=[],playback=null;
-function logFrame(x,f){
- const prev=records.at(-1),ok=x.kind==='ok';
- if(prev&&x.t-prev.t<100&&!x.events.length&&prev.alarm===x.alarm&&prev.kind===x.kind)return;
- const row={...x,l:ok?f.l:null,r:ok?f.r:null,j:ok?f.j:null,angle:ok?f.angle:null};
- records.push(row);
- while(records.length&&x.t-records[0].t>1800000)records.shift();
-}
-function stopReplay(){
- if(playback!==null)cancelAnimationFrame(playback);
- playback=null;put('replay',tr('Lire','تشغيل'));
-}
-function seek(i){
- const r=records[i];if(!r)return;
- $('seek').value=i;
- const x=900*(r.t-records[0].t)/Math.max(1,records.at(-1).t-records[0].t);
- for(const attr of ['x1','x2'])$('cursor').setAttribute(attr,x);
- put('replayTime',n(r.t/1000,1)+' s');put('replayScore',(r.score??'—')+' / 100');
- put('replayStatus',(r.alarm?word('alarm')+' · ':'')+desc(r)+(r.score>=70?' · '+word(r.score>=75?'voice75':'voice70'):''));
- put('replayDetail',tr('Yeux G/D ','العينان ')+n(r.l)+' / '+n(r.r)+tr(' · Bouche ',' · الفم ')+n(r.j)+tr(' · Tête ',' · الرأس ')+n(r.angle,0)+'° · '+word('alarm')+' × '+r.count+' · '+word('possible')+' × '+r.yawns);
-}
-function journal(){
- visible('archive',!!records.length);
- put('emptySession',records.length?'':tr('Lancez une démo ou une mesure pour créer une session.','ابدأ محاكاة أو قياسًا لإنشاء جلسة.'));
- put('archiveType',records.length?word(sessionKind)+(selectedCase?' · '+word(selectedCase):sessionOptions.glasses?tr(' · Avec lunettes',' · بالنظارات'):tr(' · Sans lunettes',' · بدون نظارات')):'—');
- if(!records.length)return;
- const first=records[0].t,len=Math.max(1,records.at(-1).t-first);
- let d='',marks='',move='M';$('events').replaceChildren();
- records.forEach((r,i)=>{
-  const x=n((r.t-first)*900/len,2);
-  if(r.score===null||r.events.includes('gap'))move='M';
-  if(r.score!==null){d+=move+x+' '+n(152-1.44*r.score,1);move='L'}
-  if(r.onset)marks+='M'+x+' 4v152';
-  for(const event of r.events){
-    const b=document.createElement('button');b.textContent=n(r.t/1000,1)+' s   ·   '+eventName(event);
-    b.onclick=()=>{stopReplay();seek(i)};$('events').append(b);
-  }
- });
- $('curve').setAttribute('d',d);$('marks').setAttribute('d',marks);
- $('seek').max=records.length-1;seek(0);
-}
-$('seek').oninput=()=>{stopReplay();seek(+$('seek').value)};
-$('replay').onclick=()=>{
- if(playback!==null){stopReplay();return}
- if(!records.length)return;
- let i=+$('seek').value;if(i===records.length-1)i=0;
- const t0=performance.now()-records[i].t;
- put('replay',tr('Pause','توقّف مؤقت'));
- function advance(now){
-   while(i+1<records.length&&records[i+1].t<=now-t0)i++;
-   seek(i);if(i===records.length-1)stopReplay();else playback=requestAnimationFrame(advance);
+$('calibrate').onclick=()=>{if(pose&&detector){basePose=pose.slice();detector.tilt=null;put('head','0°');log(performance.now()-startAt,'Posture calibrée')}};
+$('export').onclick=()=>{
+ const csv='temps_s;evenement\n'+events.map(row=>row.join(';')).join('\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');
+ a.href=url;a.download='SAHI-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function display(t,f){
+ const x=detector.step(t,f),ok=x.kind==='ok';
+ if(testing&&(performance.now()>testUntil||!busySpeech()))testing=false;
+ if(testing&&(x.alarm||x.score>=70)){hush();testing=false}
+ tickAudio(x);
+ pose=ok?f.pose:null;$('calibrate').disabled=!pose;$('test').disabled=x.alarm||x.score>=70;
+ put('left',ok?format(f.l):'—');put('right',ok?format(f.r):'—');put('jaw',ok?format(f.j):'—');
+ put('head',Number.isFinite(f.angle)&&ok?Math.round(f.angle)+'°':pose?'À calibrer':'—');
+ put('count',x.count);put('yawns',x.yawns);
+ put('risk',ok?x.score+' / 100':'—');$('riskBar').value=x.score??0;
+ for(const e of x.events){
+   if(e.startsWith('alarm-'))log(t,'Alerte — '+reasons[e.slice(6)]);
+   else if(reasons[e])log(t,reasons[e]);
  }
- playback=requestAnimationFrame(advance);
-};
-$('forget').onclick=()=>{stopReplay();records=[];sessionKind='';selectedCase='';sessionOptions={};ended=false;$('events').replaceChildren();journal();controls();render(null,null)};
-$('csv').onclick=()=>{
- if(!records.length)return;
- const data=['source;scenario;temps_ms;evenement;etat;indice_sur_100;oeil_g;oeil_d;bouche;inclinaison_deg;fermeture_ms;alarme;raisons;nb_alertes;nb_baillements'];
- for(const r of records)data.push([sessionKind,selectedCase,Math.round(r.t),r.events.join('|'),r.kind,r.score,...[r.l,r.r,r.j,r.angle].map(v=>Number.isFinite(v)?n(v,3):''),r.kind==='ok'?Math.round(r.closed):'',Number(r.alarm),r.reasons.join('|'),r.count,r.yawns].join(';'));
- const url=URL.createObjectURL(new Blob(['\ufeff'+data.join('\r\n')],{type:'text/csv;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='SAHI-RE-'+sessionKind+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-};
-function benchmark(){
- const {summary,rows}=Trials.compare(+$('fps').value);
- const label=type=>type==='alarm'?tr('Alertes','التنبيهات'):tr('Bâillements','التثاؤب');
- const item=(tag,parent,content,css='')=>{const e=document.createElement(tag);if(content!=null)e.textContent=content;e.className=css;parent.append(e);return e};
- const box=$('summary');box.replaceChildren();const stats=item('div',box,null,'stats');
- summary.forEach((v,i)=>{
-   const block=item('div',stats);item('b',block,i?'SAHI RE · 3.3':'SAHI · 3.2');
-   for(const type of ['alarm','yawn']){
-     const {tp,fp,fn,times}=v[type];
-     const delay=times.length?Math.round(times.reduce((a,b)=>a+b,0)/times.length):'—';
-     item('p',block,label(type)+' · '+tp+'/'+(tp+fn)+tr(' détections',' رُصدت')+' · '+tr('erreurs ','خطأ ')+fp+' · '+tr('manqués ','فائت ')+fn+' · '+tr('délai moyen ','متوسط التأخر ')+delay+' ms');
-   }
- });
- const root=$('table');root.replaceChildren();const table=item('table',root),head=item('tr',item('thead',table));
- for(const h of [tr('Scénario','السيناريو'),tr('Référence','المرجع'),'3.2','RE'])item('th',head,h);
- const body=item('tbody',table);
- for(const {key,scores,windows} of rows){
-   const row=item('tr',body);
-   item('td',row,word(key));
-   const w=windows[0];
-   item('td',row,w?label(w[2]==='yawn'?'yawn':'alarm')+' · '+w[0]/1000+'–'+w[1]/1000+' s':tr('Aucun','لا شيء'));
-   for(const decisions of scores){
-     const parts=decisions.map(e=>(e.type==='yawn'?tr('Bâil. ','تثاؤب '):tr('Alerte ','تنبيه '))+(e.result==='tp'?'+'+e.delay+' ms':e.result==='fp'?tr('en trop','زائد'):tr('manqué','فائت')));
-     item('td',row,parts.join(' · ')||'—',decisions.some(e=>e.result!=='tp')?'warn':'');
-   }
+ document.body.classList.toggle('alarm',x.alarm);
+ if(!ok){
+   status((x.alarm?'Alerte · ':'')+reasons[x.kind],['frame','model'].includes(x.kind)?
+   'Mesure indisponible. Si le problème persiste, arrêtez puis redémarrez.':'Mesure indisponible. Vérifiez la lumière et le cadrage.');
+ }else if(x.score>=70){
+   status((x.score>=75?'Alerte 75':'Attention 70')+(x.reasons.length?' · '+x.reasons.map(k=>reasons[k]).join(' + '):''),voiceLine(x.score>=75?75:70));
+ }else if(x.alarm){
+   status('Alerte : arrêtez-vous en sécurité',x.reasons.map(k=>reasons[k]).join(' + '));
+ }else{
+   status(x.closed?'Fermeture des yeux détectée':x.yawning?'Bâillement possible':'Yeux ouverts','Analyse expérimentale, non diagnostique');
  }
+ return x;
 }
-$('fps').onchange=benchmark;
-
-
-let stream=null,model=null,wakeLock=null,frames=null,frameId=null,lastFrameTime=null,serial=0;
-let calibration=null,phase='open',open=[],closed=[],qualityOK=false,captureTime=null;
-const canvas=document.createElement('canvas');canvas.width=36;canvas.height=28;
-const ctx=canvas.getContext('2d',{willReadFrequently:true});
-let light=null,lastLight=-Infinity,lastInvalid=-Infinity;
-function luminance(t){
- if(t-lastLight<240)return light;
- lastLight=t;light=null;
- try{
-  ctx.drawImage(video,0,0,36,28);
-  const p=ctx.getImageData(6,4,24,20).data;
-  let v=0;
-  for(let i=0;i<p.length;i+=4)v+=p[i]*.21+p[i+1]*.72+p[i+2]*.07;
-  light=Math.round(v/(p.length/4));
- }catch{}finally{ctx?.clearRect(0,0,36,28)}
- return light;
+function clearReadings(){
+ for(const id of ['left','right','head','jaw','risk'])put(id,'—');
+ $('riskBar').value=0;$('calibrate').disabled=true;
 }
-async function wake(){
- const id=epoch;
- try{
-   const lock=await navigator.wakeLock?.request('screen');
-   if(id!==epoch||mode==='idle')await lock?.release();else wakeLock=lock;
- }catch{}
-}
-function stop(reason=''){
- ++epoch;
- if(raf!==null)cancelAnimationFrame(raf);raf=null;
- if(frameId!==null)video.cancelVideoFrameCallback?.(frameId);
- frameId=null;serial=0;lastFrameTime=null;
- const live=mode==='camera'||mode==='demo';
- if(live&&records.length){records.at(-1).events.push('end');ended=true}
- mode='idle';closeSound();stageGate.reset();lastSignal=null;
- if(stream){for(const track of stream.getTracks()){track.onended=null;track.stop()}}
- stream=null;video.srcObject=null;
+function stop(message='Analyse arrêtée',detail='Caméra arrêtée'){
+ epoch++;if(raf!==null)cancelAnimationFrame(raf);raf=null;
+ if(vfc!==null)video.cancelVideoFrameCallback?.(vfc);vfc=null;serial=0;
+ if(stream)for(const track of stream.getTracks()){track.onended=null;track.stop()}
+ stream=null;video.srcObject=null;$('placeholder').hidden=false;
  try{model?.close()}catch{}model=null;
- wakeLock?.release().catch(()=>{});wakeLock=null;
- light=null;frames=null;detector=null;calibration=null;current=null;
- open=[];closed=[];captureTime=null;lastLight=lastInvalid=-Infinity;
- $('heard').checked=$('seen').checked=$('glasses').checked=false;
- $('heard').disabled=true;
- controls();render(null,null);audioNote('');
- if(reason)message(tr('Essai interrompu','توقفت التجربة'),reason);
+ lock?.release().catch(()=>{});lock=null;
+ closeSound();stageGate.reset();lastSignal=null;testing=false;
+ pose=basePose=detector=gate=null;clearReadings();
+ document.body.classList.remove('running','alarm');$('start').disabled=false;$('stop').disabled=true;$('test').disabled=false;
+ status(message,detail);
 }
-function begin(type,key=''){
- stopReplay();hush();lastSignal=null;stageGate.reset();
- const cfg=settings();
- if(type==='camera'){cfg.left=calibration.left;cfg.right=calibration.right}
- detector=new Sahi.Detector(cfg);mode=type;sessionKind=type;selectedCase=key;
- sessionOptions={glasses:type==='camera'&&$('glasses').checked};
- records=[];$('events').replaceChildren();current=null;ended=false;startAt=performance.now();
- muted=type==='demo'&&!$('soundDemo').checked;
- controls();audioNote('');put('voiceText','');
- if(!muted)prime();
+function begin(now){
+ startAt=now;gate=new Sahi.FrameGate(now);detector=new Sahi.Detector(settings());
+ basePose=pose=null;events=[];testing=false;lastSignal=null;stageGate.reset();clearReadings();
+ put('events','Aucun événement');put('count',0);put('yawns',0);put('elapsed','00:00');
+ document.body.classList.add('running');$('placeholder').hidden=true;
+ status('Analyse active','Placez votre visage devant la caméra, à l’arrêt.');
 }
-function process(t,f){
- const x=detector.step(t,f);
- if(!current)x.events.unshift('start');
- else if(current.kind!=='ok'&&x.kind==='ok')x.events.unshift('recovered');
- current=x;tickAudio(x);render(x,f);logFrame(x,f);
-}
-function startDemo(){
- if(mode!=='idle')return;
- demoKey=$('choice').value;begin('demo',demoKey);
- const token=++epoch;let next=0;
- const finish=Trials.cases[demoKey].duration;
- const loop=now=>{
-   if(token!==epoch||mode!=='demo')return;
-   const t=now-startAt;
-   if(t-next>650){stop(tr('La simulation a été suspendue. Relancez-la.','توقفت المحاكاة. أعد التجربة.'));return}
-   while(t>=next&&next<=finish){process(next,Trials.sample(demoKey,next));next+=50}
-   if(next>finish){stop();return}
-   raf=requestAnimationFrame(loop);
- };
- raf=requestAnimationFrame(loop);
-}
-function resetCal(hint=''){
- phase='open';open=[];closed=[];captureTime=null;calibration=null;
- put('calReport',hint);visible('go',false);visible('capture',true);
- refreshCalButton();
-}
-function ready(){return qualityOK&&$('seen').checked&&$('heard').checked}
-function refreshCalButton(){
- $('capture').disabled=!ready()||captureTime!==null;
- $('go').disabled=!ready()||!calibration;
- put('capture',captureTime!==null?tr('Mesure en cours…','القياس جارٍ…'):phase==='open'?tr('1 · Regarder droit, yeux ouverts','1 · انظر للأمام بعينين مفتوحتين'):phase==='closed'?tr('2 · Fermer les yeux après le clic','2 · أغلق عينيك بعد الضغط'):tr('Recalibrer','إعادة المعايرة'));
-}
-function preflight(t,f){
- const state=Sahi.kind(f),brightness=luminance(t);
- const bright=brightness!==null&&brightness>=45&&brightness<=225;
- const hasFace=['ok','eyes'].includes(state),eyes=state==='ok';
- function check(id,label,ok){put(id,(ok?'✓ ':'– ')+label);$(id).classList.toggle('ok',ok)}
- check('light',tr('Éclairage','الإضاءة'),bright);
- check('visibleFace',tr('Visage','الوجه'),hasFace);check('visibleEyes',tr('Deux yeux','العينان'),eyes);
- qualityOK=bright&&eyes&&!!f.pose;
- put('screenTag',word('pre'));
- message(tr('Avant la mesure','قبل القياس'),!eyes?word(state):!bright?tr('Ajustez l’éclairage.','عدّل الإضاءة.'):!f.pose?tr('Posture non mesurée.','الميل غير متاح.'):tr('Cadrage détecté. Vérifiez les yeux et le son.','تأكد من ظهور العينين ومن الصوت.'));
- put('preText',tr('Luminosité indicative au centre. Testez le son puis confirmez ce que vous voyez et entendez.','إضاءة تقريبية وسط الصورة. جرّب الصوت ثم أكّد ما تراه وتسمعه.'));
- if(captureTime!==null){
-   const elapsed=t-captureTime;
-   if(!ready()){resetCal(tr('Mesure interrompue. Recommencez.','انقطع القياس. أعد المعايرة.'));return}
-   if(elapsed>=550){
-      const a=phase==='open'?open:closed;
-      a.push({l:f.l,r:f.r,pose:f.pose});
-      if(elapsed>=1850&&a.length>=8){
-        captureTime=null;
-        if(phase==='open'){
-          phase='closed';put('calReport',tr('Maintenant, cliquez puis gardez les yeux fermés deux secondes.','اضغط ثم أغمض عينيك لمدة ثانيتين.'));
-        }else{
-          calibration=Sahi.calibration(open,closed);open=[];closed=[];
-          if(!calibration){resetCal(tr('Les deux mesures sont trop proches ou la tête a bougé. Vérifiez les reflets puis recommencez.','القياسان متقاربان أو الرأس تحرك. راجع الانعكاسات وأعد المعايرة.'));return}
-          phase='done';visible('go',true);
-          put('calReport',tr('Posture calibrée. Seuils gauche / droit ','تم ضبط الميل. عتبتا اليسار واليمين ')+n(calibration.left)+' / '+n(calibration.right));
-        }
-      }
+function watch(token){
+ const advance=()=>{if(token===epoch){serial++;vfc=video.requestVideoFrameCallback(advance)}};
+ if(video.requestVideoFrameCallback)vfc=video.requestVideoFrameCallback(advance);
+ let lastMiss=-Infinity;
+ function poll(){
+   if(token!==epoch)return;
+   const now=performance.now(),t=now-startAt,s=Math.floor(t/1000);
+   put('elapsed',String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));
+   const track=stream.getVideoTracks()[0];
+   const ready=video.readyState>=2&&track?.readyState==='live'&&!track.muted&&(!video.requestVideoFrameCallback||serial>0);
+   const reading=gate.poll(now,video.requestVideoFrameCallback?serial:video.currentTime,ready,()=>{
+     const result=model.detectForVideo(video,now);
+     if(!result||performance.now()-now>Sahi.GAP)throw Error('Missing or late result');
+     return Sahi.read(result,video.videoWidth,video.videoHeight,basePose);
+   });
+   if(reading&&(reading.f.kind!=='frame'||now-lastMiss>=100)){
+     if(reading.f.kind==='frame')lastMiss=now;
+     display(t,reading.f);
    }
+   raf=requestAnimationFrame(poll);
  }
- refreshCalButton();
+ poll();
 }
-$('glasses').onchange=()=>resetCal();
-$('seen').onchange=$('heard').onchange=refreshCalButton;
-$('capture').onclick=()=>{
- if(!ready()||mode!=='pre')return;
- if(phase==='done'){resetCal();return}
- captureTime=performance.now();
- put('calReport',phase==='open'?tr('Restez droit, yeux ouverts…','ابقَ مستقيمًا بعينين مفتوحتين…'):tr('Gardez les yeux fermés deux secondes, puis ouvrez-les.','أغمض عينيك لمدة ثانيتين ثم افتحهما.'));
- refreshCalButton();
-};
-$('go').onclick=()=>{
- if(mode!=='pre'||!ready()||!calibration)return;
- begin('camera');render(null,null);message(word('camera'),tr('En attente d’une nouvelle image','في انتظار صورة جديدة'));
-};
-function watchVideo(token){
- const cb=()=>{
-   if(token!==epoch)return;
-   serial++;frameId=video.requestVideoFrameCallback(cb);
- };
- if(video.requestVideoFrameCallback)frameId=video.requestVideoFrameCallback(cb);
- const tick=()=>{
-   if(token!==epoch)return;
-   const now=performance.now(),track=stream?.getVideoTracks()[0];
-   const readyFrame=video.readyState>=2&&track?.readyState==='live'&&!track.muted&&(!video.requestVideoFrameCallback||serial>0);
-   const stamp=video.requestVideoFrameCallback?serial:video.currentTime;
-   const result=frames.poll(now,stamp,readyFrame,()=>{
-     const out=model.detectForVideo(video,now);
-     if(!out||performance.now()-now>Sahi.GAP)throw Error('stale');
-     return Sahi.read(out,video.videoWidth,video.videoHeight,calibration?.base);
-   });
-   if(result){
-     const {f,stale}=result;
-     if(mode==='pre'){
-       if(stale&&captureTime!==null)resetCal(tr('Image perdue. Recommencez.','انقطعت الصورة. أعد المحاولة.'));
-       preflight(now,f);
-     }else if(mode==='camera'){
-       if(f.kind!=='frame'||now-lastInvalid>=100){
-         const t=now-startAt;
-         if(stale&&f.kind==='ok'&&current?.kind==='ok'&&t-current.t<=Sahi.GAP)process(t,{kind:'frame'});
-         process(t,f);if(f.kind==='frame')lastInvalid=now;
-       }
-     }
-   }
-   raf=requestAnimationFrame(tick);
- };
- tick();
-}
-async function startCamera(){
- if(mode!=='idle')return;
- const token=++epoch;
- mode='loading';qualityOK=false;controls();prime();hush();
- message(word('loading'),tr('Chargement de MediaPipe avant la demande de caméra.','تحميل MediaPipe قبل طلب الكاميرا.'));
+async function start(){
+ if($('start').disabled)return;
+ const token=++epoch;$('start').disabled=true;$('stop').disabled=false;
+ hush();prime();clearReadings();status('Initialisation…','Chargement du modèle');
  try{
-   if(!navigator.mediaDevices?.getUserMedia)throw Error('context');
-   const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
-   const {FaceLandmarker,FilesetResolver}=await import(base+'/vision_bundle.mjs');
-   if(epoch!==token)return;
-   const files=await FilesetResolver.forVisionTasks(base+'/wasm');
-   if(epoch!==token)return;
-   const instance=await FaceLandmarker.createFromOptions(files,{
-     baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},
-     runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true
-   });
-   if(epoch!==token){instance.close();return}
-   model=instance;
-   message(word('pre'),tr('Autorisez seulement la caméra.','اسمح بالكاميرا فقط.'));
-   const cam=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
-   if(epoch!==token){cam.getTracks().forEach(t=>t.stop());return}
-   stream=cam;video.srcObject=cam;
-   cam.getVideoTracks()[0].onended=()=>{if(token===epoch)stop(tr('Caméra coupée. Relancez la préparation.','الكاميرا توقفت. أعد التحضير.'))};
-   await video.play();if(epoch!==token)return;
-   frames=new Sahi.FrameGate(performance.now());mode='pre';controls();resetCal();
-   message(word('pre'),word('unavailable'));wake();watchVideo(token);
+   const path='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+   const {FaceLandmarker,FilesetResolver}=await import(path+'/vision_bundle.mjs');
+   if(token!==epoch)return;
+   const files=await FilesetResolver.forVisionTasks(path+'/wasm');if(token!==epoch)return;
+   const loaded=await FaceLandmarker.createFromOptions(files,{
+    baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},
+    runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
+   if(token!==epoch){loaded.close();return}
+   model=loaded;status('Initialisation…','Autorisez la caméra');
+   const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+   if(token!==epoch){media.getTracks().forEach(t=>t.stop());return}
+   stream=media;video.srcObject=media;
+   media.getVideoTracks()[0].onended=()=>{if(token===epoch)stop('Caméra coupée','Relancez le test.')};
+   await video.play();if(token!==epoch)return;
+   begin(performance.now());watch(token);
+   try{const w=await navigator.wakeLock?.request('screen');if(token===epoch)lock=w;else await w?.release()}catch{}
  }catch(e){
-   if(epoch!==token)return;
-   stop(e.name==='NotAllowedError'?tr('Caméra refusée. La démo reste disponible.','رُفض إذن الكاميرا. المحاكاة متاحة.'):
-    e.name==='NotFoundError'||e.name==='NotReadableError'?tr('Caméra introuvable ou occupée.','الكاميرا غير موجودة أو مشغولة.'):
-    tr('Vérifiez la connexion, les ressources et l’accès caméra sur HTTPS ou localhost. La démo reste disponible.','تحقق من الاتصال وملفات النموذج والكاميرا عبر HTTPS. المحاكاة تبقى متاحة.'));
+   if(token===epoch)stop('Démarrage impossible',e.name==='NotAllowedError'?'Autorisation caméra refusée.':e.name==='NotReadableError'||e.name==='NotFoundError'?'Caméra indisponible.':'Vérifiez la connexion et l’accès à la caméra.');
  }
 }
-$('camera').onclick=startCamera;$('demo').onclick=startDemo;$('stop').onclick=()=>stop();
-$('lang').onclick=()=>{if(mode==='idle'){ar=!ar;translate();audioNote('');put('offline','')}};
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden){
-   stopReplay();if(mode!=='idle')stop(tr('Page masquée. Relancez le test.','الصفحة مخفية. أعد التجربة.'));else hush();
- }
-});
-window.addEventListener('pagehide',()=>{stopReplay();stop();if(recordUrl)URL.revokeObjectURL(recordUrl);recording=null;recordUrl='';$('recording').value=''});
+$('start').onclick=start;$('stop').onclick=()=>stop();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if($('start').disabled)stop('Analyse arrêtée','Page masquée. Relancez le test.');else hush()}});
+window.addEventListener('pagehide',()=>{stop();if(recordUrl)URL.revokeObjectURL(recordUrl);recording=null;recordUrl='';$('recording').value=''});
 
 
-$('prepare').onclick=async()=>{
- const button=$('prepare');
- if(!('serviceWorker'in navigator)||!/^https?:$/.test(location.protocol)||!window.isSecureContext){
-   put('offline',tr('Utilisez la version HTTPS pour préparer la caméra. La démo locale fonctionne sans réseau.','استخدم نسخة HTTPS لتحضير الكاميرا. العرض المحلي يعمل بلا اتصال.'));return;
- }
- button.disabled=true;
- put('offline',tr('Téléchargement de la page, du modèle et des moteurs MediaPipe…','تحميل الصفحة ونموذج MediaPipe وملفاته…'));
- try{
-   const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
-   await navigator.serviceWorker.ready;
-   if(!reg.active)throw Error('inactive');
-   const channel=new MessageChannel();
-   const ready=await new Promise((resolve,reject)=>{
-     const timer=setTimeout(()=>{channel.port1.close();reject(Error('timeout'))},120000);
-     channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.ok)};
-     reg.active.postMessage('prepare-sahi-re',[channel.port2]);
-   });
-   if(!ready)throw Error('cache');
-   put('offline',tr('Ressources en cache. Rechargez hors ligne pour vérifier sur cet appareil. La caméra et les voix locales restent à tester.','حُفظت الموارد مؤقتًا. أعد تحميل الصفحة بلا إنترنت للتحقق من الجهاز. لم تُختبر الكاميرا والأصوات المحلية.'));
- }catch{put('offline',tr('Préparation incomplète. Gardez une connexion pour la caméra.','التحضير غير مكتمل. أبقِ الاتصال للكاميرا.'))}
- finally{button.disabled=false}
-};
-sliders();controls();translate();
-
-
-})();</script>
-</body></html>
-
+})();
+</script>
+</body>
+</html>
