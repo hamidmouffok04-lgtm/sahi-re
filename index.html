@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1424">
+<title>SAHI | Smart Driver Safety</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1424;--panel:#142238;--panel2:#1b2d46;--text:#f4f7fb;--muted:#a8b7ca;--accent:#f5b942;--green:#38c98a;--red:#ff5d63;--line:#2a3d57}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#182b45 0,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:20px;min-height:100vh}
+main{max-width:850px;margin:auto}
+header{text-align:center;margin:8px 0 22px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:17px;background:#203650;color:var(--accent);font-size:27px;margin-bottom:8px}
+h1{font-size:27px;margin:0}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.panel{background:rgba(20,34,56,.94);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 30px #0002}
+.video-wrap{background:#05090f;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.placeholder{color:var(--muted);font-size:14px;padding:18px}
+.status{margin-top:13px;padding:14px;border-radius:13px;background:var(--panel2);text-align:center}
+.status strong{display:block;font-size:21px}
+.status small{display:block;color:var(--muted);margin-top:5px}
+body.alarm .status{background:#63272f;border:1px solid #a83d48}
+.status-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8796a9;margin-left:7px}
+body.running .status-dot{background:var(--green)}
+body.alarm .status-dot{background:var(--red)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:11px;padding:12px 17px;font:600 15px system-ui;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);color:#182338;flex:1}
+.secondary{background:#263b56;color:var(--text)}
+.danger{background:#5a2932;color:#fff}
+.section-title{font-size:15px;margin:0 0 14px}
+.setting{margin:15px 0}
+.setting-head{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-bottom:8px}
+.setting output{color:var(--text);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.metric{background:var(--panel2);padding:11px;border-radius:12px}
+.metric span{display:block;color:var(--muted);font-size:12px}
+.metric b{display:block;font-size:19px;margin-top:4px}
+.note{margin-top:16px;padding:13px;border:1px solid #715b2d;background:#332b1c;border-radius:12px;color:#f5dfb2;font-size:13px;line-height:1.7}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin:16px 0}
+@media(max-width:680px){body{padding:13px}.layout{grid-template-columns:1fr}.panel{padding:13px}h1{font-size:23px}}
+
+:root{--bg:#070e1a;--panel:#101d2d;--panel2:#17283c;--accent:#48dfcf;--line:#263b50}main{max-width:1100px}header{text-align:left;border-bottom:1px solid var(--line);padding-bottom:20px}.logo{float:left;margin-right:14px;color:var(--accent)}.panel{border-radius:22px;padding:22px}.video-wrap{position:relative;aspect-ratio:16/10}.video-wrap:after{content:'LIVE / AI';position:absolute;top:12px;left:12px;background:#08121dcc;color:#48dfcf;padding:6px 10px;border-radius:6px;font-size:11px;letter-spacing:2px;pointer-events:none}video{position:absolute;inset:0} .placeholder{z-index:1}select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:12px;border-radius:10px} .metric b{font-variant-numeric:tabular-nums;color:var(--accent)} .section-title{letter-spacing:1px;text-transform:uppercase}.note{line-height:1.5}body.alarm .metric b{color:#ff8a8a}
+progress{width:100%;accent-color:var(--accent)}#events div{padding:8px 0;border-bottom:1px solid var(--line)}.metric{border:1px solid var(--line)}.panel{box-shadow:0 16px 45px #0005}.status{border:1px solid var(--line)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}body.alarm .status{box-shadow:0 0 22px #ff5d6333} @media(max-width:680px){.panel{padding:14px}} </style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">◉</div>
+  <h1>SAHI | Smart Driver Safety</h1>
+  <p class="sub">Prototype universitaire • Analyse faciale en temps réel</p>
+</header>
+
+<div class="layout">
+  <section class="panel">
+    <h2 class="section-title">Analyse vidéo</h2>
+    <div class="video-wrap">
+      <video id="v" playsinline muted></video>
+      <div class="placeholder" id="placeholder">Caméra inactive</div>
+    </div>
+    <div class="status" aria-live="polite">
+      <strong><span class="status-dot"></span><span id="status">Système prêt</span></strong>
+      <small id="detail">En attente de démarrage</small>
+    </div>
+    <div class="controls">
+      <button class="primary" id="start">Démarrer</button>
+      <button class="danger" id="stop" disabled>Arrêter</button>
+      <button class="secondary" id="test">Tester le son</button>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>Œil gauche</span><b id="left">—</b></div>
+      <div class="metric"><span>Œil droit</span><b id="right">—</b></div><div class="metric"><span>Ouverture bouche (indice)</span><b id="jaw">—</b></div><div class="metric"><span>Alertes / session</span><b id="count">0</b></div><div class="metric"><span>Durée session</span><b id="elapsed">00:00</b></div>
+    <div class="metric"><span>Bâillements possibles</span><b id="yawns">0</b></div><div class="metric"><span>Inclinaison relative</span><b id="head">—</b></div><div class="metric"><span>Indice expérimental (non probabiliste)</span><b id="risk">—</b><progress id="riskBar" max="100" value="0"></progress></div></div><h2 class="section-title" style="margin-top:20px">Journal de session</h2><div id="events" role="log" style="max-height:160px;overflow:auto;color:var(--muted)">Aucun événement</div><button class="secondary" id="export" style="margin-top:12px">Exporter CSV</button>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Configuration</h2>
+    <div class="setting">
+      <div class="setting-head"><label for="th">Seuil de fermeture des yeux</label><output id="tv">0.50</output></div>
+      <input id="th" type="range" min="0.3" max="0.8" step="0.05" value="0.5">
+    </div>
+    <div class="setting">
+      <div class="setting-head"><label for="du">Durée avant alerte</label><output id="dv">1.2 s</output></div>
+      <input id="du" type="range" min="0.6" max="3" step="0.2" value="1.2">
+    </div>
+    <div class="setting"><div class="setting-head"><label for="sound">Type d’alerte</label></div><select id="sound"><option value="classic">Alarme classique</option><option value="progressive">Alarme progressive</option><option value="fr">Voix française</option><option value="dz">Voix algérienne — نوض نوض</option></select></div><div class="setting"><div class="setting-head"><label for="vol">Volume</label><output id="vv">100 %</output></div><input id="vol" type="range" min="10" max="100" value="100"></div><div class="setting"><label for="recording">Enregistrement algérien personnel (facultatif)</label><input id="recording" type="file" accept="audio/*" style="width:100%;margin-top:8px"><p id="voiceInfo" class="sub">Voix de synthèse selon le navigateur, sinon signal sonore.</p></div><div class="setting"><label for="yawThreshold">Seuil ouverture bouche</label><input id="yawThreshold" type="range" min="0.15" max="0.8" step="0.05" value="0.35"><output id="yawValue">0.35</output></div><div class="setting"><label for="headThreshold">Inclinaison relative (°)</label><input id="headThreshold" type="range" min="15" max="40" value="25"><output id="headValue">25°</output></div><button class="secondary" id="calibrate" disabled>Calibrer la posture</button><div class="note">
+      <b>Sécurité :</b> Prototype non homologué. Tests uniquement à l’arrêt. En cas de fatigue, arrêtez-vous en sécurité et reposez-vous. Ne comptez pas sur cette application.
+    </div>
+  </section>
+</div>
+<p class="footer">SAHI — V3.2 • Images analysées localement dans le navigateur.</p>
+</main>
+
+<script type="module">
+import { FaceLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const $ = id => document.getElementById(id);
+const video = $("v");
+let model = null, audio = null, cameraStream = null, wakeLock = null;
+let closedAt = 0, lostAt = 0, lastBeep = 0, lastFrame = -1;
+let rafId = null, running = false;
+
+$("th").addEventListener("input", e => $("tv").textContent = (+e.target.value).toFixed(2));
+$("du").addEventListener("input", e => $("dv").textContent = (+e.target.value).toFixed(1) + " s");
+$("test").addEventListener("click", () => beep());
+
+function setStatus(message, detail = "") {
+  $("status").textContent = message;
+  $("detail").textContent = detail;
+}
+
+let recording = null, recordingUrl = null, count = 0, wasAlarm = false, sessionStart = 0;
+try { const saved=localStorage.getItem('sahiSound'); if(saved && [...$('sound').options].some(o=>o.value===saved)) $('sound').value=saved; } catch(e){}
+$('sound').onchange=()=>{try{localStorage.setItem('sahiSound',$('sound').value)}catch(e){}};
+$('vol').oninput=()=> $('vv').textContent=$('vol').value+' %';
+$('recording').onchange=()=>{if(recording){recording.pause();URL.revokeObjectURL(recordingUrl)} const f=$('recording').files[0]; recording=null;if(f){recordingUrl=URL.createObjectURL(f);recording=new Audio(recordingUrl);$('voiceInfo').textContent='Enregistrement chargé pour cette page.'}};
+let nextTone=0, lastVoice=0;
+async function beep() {
+  const type=$('sound').value, volume=Number($('vol').value)/100;
+  await tone(type==='progressive',volume);
+  if(type==='dz' && recording){if(recording.paused){recording.volume=volume;try{await recording.play()}catch(e){$('voiceInfo').textContent='Lecture impossible : signal sonore actif.'}}return;}
+  if(!['fr','dz'].includes(type)||performance.now()-lastVoice<3000&&lastVoice)return;
+  lastVoice=performance.now();
+  if(!('speechSynthesis' in window))return;
+  const lang=type==='dz'?'ar':'fr';const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang.toLowerCase()==='ar-dz'&&type==='dz')||voices.find(v=>v.lang.toLowerCase().startsWith(lang));
+  if(!voice){$('voiceInfo').textContent='Voix locale non trouvée. Importez un enregistrement audio.';return;}
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(type==='dz'?'نوض نوض راك رقدت. حبس وريح.':'Attention ! Arrêtez-vous en sécurité.');u.voice=voice;u.lang=voice.lang;u.volume=volume;u.onerror=()=>{$('voiceInfo').textContent='Voix indisponible : signal sonore actif.'};speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>speechSynthesis.getVoices());}
+async function tone(progressive,volume){
+  try{if(!audio||audio.state==='closed'){audio=new AudioContext();nextTone=0;}await audio.resume();if(nextTone>audio.currentTime+.15)return;const t=audio.currentTime;for(let i=0;i<4;i++){const o=audio.createOscillator(),g=audio.createGain(),start=t+i*.30;o.type='triangle';o.frequency.setValueAtTime(progressive?650+i*150:(i%2?1050:780),start);g.gain.setValueAtTime(.0001,start);g.gain.linearRampToValueAtTime(volume*.55,start+.035);g.gain.setValueAtTime(volume*.55,start+.22);g.gain.linearRampToValueAtTime(.0001,start+.28);o.connect(g).connect(audio.destination);o.start(start);o.stop(start+.29);}nextTone=t+1.2;}catch(e){$('voiceInfo').textContent='Audio indisponible : utilisez Tester le son.'}
+  if(navigator.vibrate)navigator.vibrate(200);
+}
+
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !document.hidden) {
+      wakeLock = await navigator.wakeLock.request("screen");
+    }
+  } catch (error) {
+    console.info("Wake Lock unavailable:", error.message);
+  }
+}
+
+document.addEventListener("visibilitychange", async () => {
+  if (!document.hidden && running) {
+    await requestWakeLock();
+    if (audio?.state === "suspended") await audio.resume();
+  }
+});
+
+async function startMonitoring() {
+  if (running) return;
+  $("start").disabled = true;
+  setStatus("Initialisation…", "Autorisez la caméra");
+  try {
+    if (!audio || audio.state === "closed") audio = new AudioContext();
+    await audio.resume();
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    });
+    video.srcObject = cameraStream;
+    await video.play();
+    $("placeholder").hidden = true;
+
+    const files = await FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+    model = await FaceLandmarker.createFromOptions(files, {
+      baseOptions: {
+        modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+      },
+      runningMode: "VIDEO",
+      numFaces: 1,
+      outputFaceBlendshapes: true,
+      outputFacialTransformationMatrixes: true
+    });
+
+    mouthAt=0;headAt=0;yawns=0;mouthLatched=false;baseline=null;pose=null;recentYawn=0;events=[];$('events').textContent='Aucun événement';$('yawns').textContent='0';
+    alertUntil=0; displayedRisk=0; riskTime=0; updateRisk(0,performance.now()); running = true; sessionStart=performance.now(); count=0; wasAlarm=false; lastBeep=0; $("count").textContent="0";
+    document.body.classList.add("running");
+    $("stop").disabled = false;
+    $("test").disabled = false;
+    setStatus("Analyse active", "Placez votre visage devant la caméra, à l’arrêt.");
+    await requestWakeLock();
+    loop();
+  } catch (error) {
+    console.error(error);
+    setStatus("Démarrage impossible", explainError(error));
+    await stopMonitoring(false);
+    $("start").disabled = false;
+  }
+}
+
+function explainError(error) {
+  if (error.name === "NotAllowedError") return "Autorisation caméra refusée.";
+  if (error.name === "NotFoundError") return "Caméra introuvable.";
+  if (error.name === "NotReadableError") return "Caméra indisponible.";
+  return error.message || "Erreur inconnue.";
+}
+
+function loop() {
+  if (!running) return;
+  const now = performance.now(); const sec=Math.floor((now-sessionStart)/1000); $("elapsed").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+  if (video.readyState >= 2 && video.currentTime !== lastFrame) {
+    lastFrame = video.currentTime;
+    try {
+      const result = model.detectForVideo(video, now);
+      check(result, now);
+    } catch (error) {
+      console.error("Detection error:", error);
+      setStatus("Erreur d’analyse", "Redémarrez la surveillance.");
+    }
+  }
+  rafId = requestAnimationFrame(loop);
+}
+
+let alertUntil=0;
+let displayedRisk=0, riskTime=0;
+function updateRisk(raw, now, visible=true){
+  const dt=riskTime?Math.max(0,now-riskTime):0; riskTime=now;
+  displayedRisk=visible?Math.max(raw,displayedRisk-dt*0.008):0;
+  const value=Math.round(displayedRisk);
+  $("risk").textContent=visible?value+" %":"—"; $("riskBar").value=value;
+}
+let mouthAt=0, headAt=0, yawns=0, mouthLatched=false, baseline=null, pose=null, events=[], recentYawn=0;
+const logEvent=(kind,now)=>{events.push([Math.round((now-sessionStart)/1000),kind]);const d=document.createElement('div');d.textContent=events.at(-1)[0]+' s — '+kind;if(events.length===1)$('events').textContent='';$('events').prepend(d);while($('events').children.length>30)$('events').lastChild.remove();};
+$('yawThreshold').oninput=()=> $('yawValue').textContent=$('yawThreshold').value;
+$('headThreshold').oninput=()=> $('headValue').textContent=$('headThreshold').value+'°';
+$('calibrate').onclick=()=>{if(pose){baseline=[...pose];headAt=0;logEvent('Posture calibrée',performance.now());}};
+$('export').onclick=()=>{const blob=new Blob(['temps_s;evenement\n'+events.map(e=>e.join(';')).join('\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='SAHI-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+function check(result, now) {
+  let alarm = false;
+  let message = ""; let risk=0;
+  const categories = result.faceBlendshapes?.[0]?.categories;
+  const getScore = name => categories?.find(item => item.categoryName === name)?.score;
+
+  $("jaw").textContent=getScore("jawOpen")?.toFixed(2) ?? "—";
+  if (!categories) {
+    closedAt = 0; mouthAt=0; headAt=0; mouthLatched=false; pose=null; $("calibrate").disabled=true; $("head").textContent="—";
+    if (!lostAt) lostAt = now;
+    message = "Visage non détecté";
+    alarm = now - lostAt > 3000;
+    $("left").textContent = "—";
+    $("right").textContent = "—";
+  } else {
+    lostAt = 0;
+    const left = getScore("eyeBlinkLeft");
+    const right = getScore("eyeBlinkRight");
+
+    if (typeof left !== "number" || typeof right !== "number") {
+      setStatus("Indicateurs indisponibles", "Vérifiez la lumière et la position du visage.");
+      return;
+    }
+
+    $("left").textContent = left.toFixed(2);
+    $("right").textContent = right.toFixed(2);
+
+    const threshold = Number($("th").value);
+    if (left > threshold && right > threshold) {
+      if (!closedAt) closedAt = now;
+      alarm = now - closedAt > Number($("du").value) * 1000;
+      message = "Fermeture des yeux détectée";
+    } else {
+      closedAt = 0;
+      message = "Yeux ouverts";
+    }
+  }
+
+  if(categories){
+    const eyePreview=closedAt?Math.min(60,60*(now-closedAt)/Math.max(1,Number($("du").value)*1000)):0;
+    updateRisk(eyePreview,now);
+    const jaw=getScore('jawOpen')||0;
+    const lm=result.faceLandmarks?.[0];
+    const dist=(a,b)=>Math.hypot((lm[a].x-lm[b].x)*video.videoWidth,(lm[a].y-lm[b].y)*video.videoHeight);
+    const ratio=lm?.length>308?dist(13,14)/Math.max(1,dist(61,291)):0;
+    const mouthOpen=jaw>Number($('yawThreshold').value)||ratio>0.32;
+    if(mouthOpen){if(!mouthAt)mouthAt=now;if(now-mouthAt>900&&!mouthLatched){mouthLatched=true;recentYawn=now;$('yawns').textContent=String(++yawns);logEvent('Bâillement possible',now);}}else{mouthAt=0;mouthLatched=false;}
+    const m=result.facialTransformationMatrixes?.[0]?.data;
+    if(m?.length===16){const norm=Math.hypot(m[8],m[9],m[10]);pose=norm?[m[8]/norm,m[9]/norm,m[10]/norm]:null;}
+    else pose=null;
+    $('calibrate').disabled=!pose;
+    if(pose&&baseline){const angle=Math.acos(Math.max(-1,Math.min(1,pose.reduce((a,v,i)=>a+v*baseline[i],0))))*180/Math.PI;$('head').textContent=angle.toFixed(0)+'°';if(angle>Number($('headThreshold').value)){if(!headAt)headAt=now;}else headAt=0;}else{$('head').textContent='À calibrer';headAt=0;}
+    const eyeRisk=closedAt?Math.min(60,60*(now-closedAt)/(Number($('du').value)*1000)):0;
+    const headRisk=headAt?Math.min(30,30*(now-headAt)/2000):0;
+    risk=Math.min(100,Math.round(eyeRisk+headRisk+(recentYawn&&now-recentYawn<30000?20:0)));
+    if(headAt&&now-headAt>2000){alarm=true;message='Inclinaison prolongée';}
+    if(risk>=75)alarm=true;
+    if(!alarm&&mouthLatched)message='Bâillement possible';
+  }
+  updateRisk(risk,now,Boolean(categories));
+  if(alarm)alertUntil=now+1800;
+  alarm=alarm||now<alertUntil;
+  if(alarm && !wasAlarm){logEvent(categories?'Alerte expérimentale':'Visage absent',now);}
+  if(alarm && !wasAlarm){$("count").textContent=String(++count);}
+  wasAlarm=alarm;
+  if (alarm) {
+    message = "Alerte : arrêtez-vous en sécurité";
+    if (now - lastBeep > 1250 || !lastBeep) {
+      beep();
+      lastBeep = now;
+    }
+  }
+  document.body.classList.toggle("alarm", alarm);
+  setStatus(message, alarm ? "Signal d’alerte demandé" : "Analyse expérimentale, non diagnostique");
+}
+
+async function stopMonitoring(showMessage = true) {
+  running = false;
+  if (rafId !== null) cancelAnimationFrame(rafId);
+  rafId = null;
+
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+  video.srcObject = null;
+  $("placeholder").hidden = false;
+
+  if (model) {
+    try { model.close(); } catch (error) { console.info(error); }
+    model = null;
+  }
+  if (wakeLock) {
+    try { await wakeLock.release(); } catch (error) {}
+    wakeLock = null;
+  }
+  if (audio && audio.state !== "closed") {
+    try { await audio.close(); } catch (error) {}
+  }
+  audio = null; nextTone=0; lastVoice=0;
+  closedAt = 0;
+  lostAt = 0;
+  lastFrame = -1;
+  document.body.classList.remove("running", "alarm");
+  $("start").disabled = false;
+  $("stop").disabled = true;
+  $("test").disabled = false;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if(recording) {recording.pause();recording.currentTime=0;}
+  $('calibrate').disabled=true;$('head').textContent='—';displayedRisk=0;riskTime=0;updateRisk(0,performance.now(),false);
+  $("jaw").textContent="—";
+  $("left").textContent = "—";
+  $("right").textContent = "—";
+  if (showMessage) setStatus("Analyse arrêtée", "Caméra arrêtée");
+}
+
+$("start").addEventListener("click", startMonitoring);
+$("stop").addEventListener("click", () => stopMonitoring(true));
+window.addEventListener("pagehide", () => {
+  running = false;
+  if (cameraStream) cameraStream.getTracks().forEach(track => track.stop());
+});
+</script>
+</body>
+</html>
